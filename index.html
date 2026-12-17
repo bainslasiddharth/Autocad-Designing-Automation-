@@ -1,503 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unified I-Girder Generator — Excel Online & AutoCAD DXF</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    /* Authentic AutoCAD dark model-space viewport with subtle engineering grid */
-    .cad-viewport {
-      background-color: #0b0f17;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to right, rgba(148, 163, 184, 0.13) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.13) 1px, transparent 1px);
-      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-    }
-
-    /* Custom dark scrollbar for left control panel */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
-  </style>
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
-
-  <!-- Top Header -->
-  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16v3l-4 2v6l4 2v3H4v-3l4-2V9L4 7V4z" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
-              Unified I-Girder Generator
-            </h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
-              Generate_Girder_Complete
-            </span>
-          </div>
-          <p class="text-xs text-slate-400">
-            Excel Online Office Script &bull; Power Automate Bridge &bull; AutoCAD 1:1 DXF Engine
-          </p>
-        </div>
-      </div>
-
-      <!-- Presets & Status Badge -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[11px] font-medium text-slate-400 mr-1">Presets:</span>
-        <button type="button" data-preset="default" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-600/20 text-blue-300 border border-blue-500/40 hover:bg-blue-600/30 transition">
-          Default Unified (19.3m)
-        </button>
-        <button type="button" data-preset="long" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
-          Long Span (30m)
-        </button>
-        <button type="button" data-preset="compact" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
-          Compact (14m)
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main 2-Column Engineering Workspace -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-      <!-- LEFT COLUMN (~440px on xl): Toggles, Parameters & Power Automate -->
-      <div class="lg:col-span-4 xl:w-[440px] xl:col-span-4 space-y-4">
-
-        <!-- 1. Drawing View Toggles -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Active Drawing Sections
-            </h2>
-            <span class="text-[11px] font-mono text-slate-500">DXF &amp; Preview</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 cursor-pointer transition">
-              <div class="flex items-center gap-2.5">
-                <input id="includeSection" type="checkbox" checked class="w-4 h-4 rounded accent-blue-500 cursor-pointer" />
-                <div>
-                  <div class="text-xs font-semibold text-slate-100">Section 1: Cross-Section View</div>
-                  <div class="text-[11px] text-slate-400">12-pt symmetrical profile &amp; 9 dimensions</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">SEC-1</span>
-            </label>
-
-            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-700 cursor-pointer transition">
-              <div class="flex items-center gap-2.5">
-                <input id="includePlanAndElevation" type="checkbox" checked class="w-4 h-4 rounded accent-blue-500 cursor-pointer" />
-                <div>
-                  <div class="text-xs font-semibold text-slate-100">Section 2: Plan &amp; Side Elevation</div>
-                  <div class="text-[11px] text-slate-400">Tapered plan, vertical divisions &amp; ribs</div>
-                </div>
-              </div>
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">SEC-2</span>
-            </label>
-          </div>
-        </section>
-
-        <!-- Validation Banner -->
-        <div id="validationAlert" class="hidden p-3.5 rounded-2xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs space-y-1.5">
-          <div class="font-semibold text-red-300 flex items-center gap-1.5">
-            <svg class="w-4 h-4 shrink-0 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z" />
-            </svg>
-            Parameter Validation Error
-          </div>
-          <ul id="validationList" class="list-disc list-inside pl-1 space-y-0.5 text-red-200/90"></ul>
-        </div>
-
-        <!-- 2. Unified Input Parameters -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-sm space-y-5">
-          <!-- Group A -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-blue-400">
-                Group A: Cross-Section &amp; Vertical Divisions
-              </h3>
-              <span class="text-[10px] font-mono text-slate-500">mm</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="BT" class="block text-[11px] font-medium text-slate-300 mb-1">Top Flange Width (BT)</label>
-                <input id="BT" type="number" step="any" value="1000" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="BB" class="block text-[11px] font-medium text-slate-300 mb-1">Bottom Flange Width (BB)</label>
-                <input id="BB" type="number" step="any" value="800" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="WT" class="block text-[11px] font-medium text-slate-300 mb-1">Central Web Width (WT)</label>
-                <input id="WT" type="number" step="any" value="275" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="TT" class="block text-[11px] font-medium text-slate-300 mb-1">Top Flange Thick. (TT / V1)</label>
-                <input id="TT" type="number" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="TH" class="block text-[11px] font-medium text-slate-300 mb-1">Top Haunch Depth (TH / V2)</label>
-                <input id="TH" type="number" step="any" value="100" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="VW" class="block text-[11px] font-medium text-slate-300 mb-1">Vertical Web Ht. (VW / V3)</label>
-                <input id="VW" type="number" step="any" value="600" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="BH" class="block text-[11px] font-medium text-slate-300 mb-1">Bottom Haunch (BH / V4)</label>
-                <input id="BH" type="number" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="TB" class="block text-[11px] font-medium text-slate-300 mb-1">Bottom Flange T. (TB / V5)</label>
-                <input id="TB" type="number" step="any" value="200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Group B -->
-          <div class="pt-4 border-t border-slate-800">
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                Group B: Longitudinal Plan &amp; Side Elevation
-              </h3>
-              <span class="text-[10px] font-mono text-slate-500">mm / count</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="L" class="block text-[11px] font-medium text-slate-300 mb-1">Overall Length (L)</label>
-                <input id="L" type="number" step="any" value="19300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="EW" class="block text-[11px] font-medium text-slate-300 mb-1">End Outside Width (EW)</label>
-                <input id="EW" type="number" step="any" value="850" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="CW" class="block text-[11px] font-medium text-slate-300 mb-1">Central Internal Width (CW)</label>
-                <input id="CW" type="number" step="any" value="300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="EL" class="block text-[11px] font-medium text-slate-300 mb-1">End Straight Length (EL)</label>
-                <input id="EL" type="number" step="any" value="1200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="TL" class="block text-[11px] font-medium text-slate-300 mb-1">Transition Length (TL)</label>
-                <input id="TL" type="number" step="any" value="1650" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="RC" class="block text-[11px] font-medium text-slate-300 mb-1">Ribs / Transition (RC)</label>
-                <input id="RC" type="number" step="1" min="0" max="100" value="10" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Group C -->
-          <div class="pt-4 border-t border-slate-800">
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                Group C: Metadata &amp; Annotation Settings
-              </h3>
-              <span class="text-[10px] font-mono text-slate-500">CAD Style</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="concreteDensity" class="block text-[11px] font-medium text-slate-300 mb-1">Concrete Density (kg/m&sup3;)</label>
-                <input id="concreteDensity" type="number" step="any" value="2500" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="TXT" class="block text-[11px] font-medium text-slate-300 mb-1">Text Height (TXT, mm)</label>
-                <input id="TXT" type="number" step="any" value="30" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="OFF" class="block text-[11px] font-medium text-slate-300 mb-1">Dim Offset (OFF, mm)</label>
-                <input id="OFF" type="number" step="any" value="250" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-              <div>
-                <label for="S" class="block text-[11px] font-medium text-slate-300 mb-1">Annotation Scale (S)</label>
-                <input id="S" type="number" step="any" value="1" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Power Automate Webhook & Export Actions -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-4 shadow-sm space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              Power Automate Bridge
-            </h2>
-            <button
-              id="btnToggleSchema"
-              type="button"
-              class="text-[11px] font-medium text-blue-400 hover:text-blue-300 underline underline-offset-2"
-            >
-              Power Automate JSON Schema
-            </button>
-          </div>
-
-          <div>
-            <label for="webhookUrl" class="block text-[11px] font-medium text-slate-400 mb-1">
-              HTTP POST Trigger URL (auto-saved)
-            </label>
-            <input
-              id="webhookUrl"
-              type="url"
-              placeholder="https://prod-xx.westus.logic.azure.com:443/workflows/..."
-              class="w-full px-3 py-2 text-xs font-mono bg-slate-950 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <!-- Collapsible Power Automate Schema Helper -->
-          <div id="schemaPanel" class="hidden p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-slate-300">HTTP Request Trigger Schema</span>
-              <button
-                id="btnCopySchema"
-                type="button"
-                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 transition"
-              >
-                Copy Schema
-              </button>
-            </div>
-            <pre id="schemaCode" class="text-[10px] font-mono text-sky-300 overflow-x-auto max-h-40 leading-relaxed"></pre>
-          </div>
-
-          <!-- Primary Action Buttons -->
-          <div class="space-y-2 pt-1">
-            <button
-              id="btnSendExcel"
-              type="button"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition"
-            >
-              <svg id="spinnerExcel" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-              <svg id="iconExcel" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-              </svg>
-              <span id="btnSendExcelText">Send to Excel &amp; Download DXF</span>
-            </button>
-
-            <button
-              id="btnLocalDxf"
-              type="button"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 transition"
-            >
-              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download DXF (Local Preview Mode)
-            </button>
-          </div>
-
-          <!-- Status Box -->
-          <div id="statusBox" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs flex items-start justify-between gap-2">
-            <div class="flex items-start gap-2">
-              <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-              <div>
-                <div id="statusTitle" class="font-semibold text-slate-200">Ready</div>
-                <div id="statusMessage" class="text-[11px] text-slate-400 mt-0.5">
-                  All geometry drawn 1:1 in mm. Use mouse wheel to zoom and drag to pan the CAD viewport.
-                </div>
-              </div>
-            </div>
-            <button
-              id="btnDownloadAgain"
-              type="button"
-              class="hidden shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
-            >
-              Re-download
-            </button>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- RIGHT COLUMN: KPI Strip + Interactive CAD Viewport + JSON Payload Inspector -->
-      <div class="lg:col-span-8 flex-1 space-y-4 lg:sticky lg:top-20">
-
-        <!-- 1. Real-Time Calculated Engineering KPI Strip -->
-        <section class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5">
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Overall Depth (H)</div>
-            <div id="kpiH" class="text-sm sm:text-base font-bold font-mono text-white mt-0.5">1200 mm</div>
-          </div>
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Central Length (CL)</div>
-            <div id="kpiCL" class="text-sm sm:text-base font-bold font-mono text-white mt-0.5">13600 mm</div>
-          </div>
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Top Proj. (TP)</div>
-            <div id="kpiTP" class="text-sm sm:text-base font-bold font-mono text-slate-200 mt-0.5">362.5 mm</div>
-          </div>
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bottom Proj. (BP)</div>
-            <div id="kpiBP" class="text-sm sm:text-base font-bold font-mono text-slate-200 mt-0.5">262.5 mm</div>
-          </div>
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Midspan Area</div>
-            <div id="kpiArea" class="text-sm sm:text-base font-bold font-mono text-emerald-400 mt-0.5">0.569 m&sup2;</div>
-          </div>
-          <div class="bg-slate-900 rounded-xl border border-slate-800 p-3">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Midspan Weight</div>
-            <div id="kpiWeight" class="text-sm sm:text-base font-bold font-mono text-sky-400 mt-0.5">13.95 kN/m</div>
-          </div>
-        </section>
-
-        <!-- 2. Interactive AutoCAD Model-Space Viewport -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
-          <!-- View Switcher Tabs + Zoom Controls -->
-          <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-              <button type="button" data-view="all" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">
-                All Views (Unified)
-              </button>
-              <button type="button" data-view="section" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
-                Cross-Section
-              </button>
-              <button type="button" data-view="plan" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
-                Plan View
-              </button>
-              <button type="button" data-view="elevation" class="view-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
-                Side Elevation
-              </button>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <button id="btnZoomIn" type="button" title="Zoom In" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">
-                +
-              </button>
-              <button id="btnZoomOut" type="button" title="Zoom Out" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">
-                &minus;
-              </button>
-              <button id="btnResetZoom" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
-                Reset Zoom
-              </button>
-            </div>
-          </div>
-
-          <!-- Interactive AutoCAD Layer Legend / Toggles -->
-          <div class="px-4 py-2 bg-slate-950/80 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200">
-                <input type="checkbox" data-layer="GIRDER_OUTLINE" checked class="layer-toggle accent-slate-200" />
-                <span class="w-2.5 h-2.5 rounded-xs bg-white inline-block"></span>
-                GIRDER_OUTLINE
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200">
-                <input type="checkbox" data-layer="CENTRELINE" checked class="layer-toggle accent-green-500" />
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#22c55e] inline-block"></span>
-                CENTRELINE
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200">
-                <input type="checkbox" data-layer="DIMENSIONS" checked class="layer-toggle accent-yellow-500" />
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#eab308] inline-block"></span>
-                DIMENSIONS
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200">
-                <input type="checkbox" data-layer="ANNOTATIONS" checked class="layer-toggle accent-sky-400" />
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#38bdf8] inline-block"></span>
-                ANNOTATIONS
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200">
-                <input type="checkbox" data-layer="DETAIL_LINES" checked class="layer-toggle accent-slate-400" />
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#94a3b8] inline-block"></span>
-                DETAIL_LINES
-              </label>
-            </div>
-            <span class="text-slate-500 hidden sm:inline">Scroll to zoom &bull; Drag to pan</span>
-          </div>
-
-          <!-- SVG Canvas -->
-          <div id="viewportContainer" class="cad-viewport relative w-full h-[460px] sm:h-[540px] overflow-hidden cursor-grab active:cursor-grabbing">
-            <svg
-              id="cadSvg"
-              class="w-full h-full select-none"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="xMidYMid meet"
-            >
-              <g id="cadRoot"></g>
-            </svg>
-
-            <!-- Bottom HUD -->
-            <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-800 text-[11px] font-mono text-slate-400 pointer-events-none">
-              MODEL SPACE 1:1 (mm) &bull; ANN SCALE: <span id="hudScale">1</span>x
-            </div>
-            <div id="hudZoom" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-800 text-[11px] font-mono text-slate-400 pointer-events-none">
-              100%
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Collapsible Outgoing JSON Payload Inspector -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-          <div class="px-4 py-3 flex items-center justify-between">
-            <button
-              id="btnToggleInspector"
-              type="button"
-              class="flex items-center gap-2 text-xs font-semibold text-slate-200 hover:text-white transition"
-            >
-              <svg id="chevronInspector" class="w-4 h-4 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-              Outgoing JSON Payload Inspector (Matches <code class="font-mono text-blue-400">Generate_Girder_Complete</code>)
-            </button>
-            <button
-              id="btnCopyPayload"
-              type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
-            >
-              Copy JSON
-            </button>
-          </div>
-          <div id="inspectorBody" class="hidden px-4 pb-4">
-            <pre id="payloadPreview" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-300 text-xs font-mono overflow-x-auto leading-relaxed"></pre>
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </main>
-
-  <script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>I-Girder Generator</title><style>*{box-sizing:border-box}body{margin:0;background:#eff2f5;color:#1b2739;font:14px Arial,sans-serif}header,h2,nav,button,label,summary,.zoom,.presets{display:flex;align-items:center;gap:9px}header{background:white;padding:0 2%;height:72px;border-bottom:1px solid #dae0e7}.logo,#btnLocalDxf,#btnSendExcel{background:#ed591f;color:white;border:none}.logo{display:grid;place-items:center;width:37px;height:37px;border-radius:9px}h1{font-size:21px;letter-spacing:-.7px}.ready{margin-left:16px;color:#137558;font-size:12px;background:#e4f7ef;padding:7px 12px;border-radius:22px}.push{flex:1}button,input{font:600 13px Arial;color:inherit;background:white;border:1px solid #d5dce4;border-radius:7px;padding:10px 15px}button,summary{cursor:pointer;justify-content:center}button:hover{filter:brightness(.94)}button:disabled{opacity:.45}main{display:grid;grid-template-columns:350px 1fr;gap:20px;margin:20px auto;padding:0 2%;max-width:1800px}aside,section,footer,dialog,#layers{background:white;border:1px solid #dae0e6;border-radius:13px;box-shadow:0 2px 4px #192b4206;overflow:hidden}aside{align-self:start}h2{font-size:17px;margin:0;padding:16px 20px}h2 button{margin-left:auto;border:none;padding:4px}.presets{padding:0 18px 19px;gap:6px}.preset-btn{flex:1;padding:10px 0;display:block;font-size:12px}.preset-btn small{display:block;margin-top:5px;font:12px monospace}.preset-btn[class*=bg-blue]{background:#fff3eb;color:#c64511;border-color:#f57843}details{border-top:1px solid #e2e7ec;padding:0 20px}details[open]{padding-bottom:14px}summary{justify-content:start;font-weight:bold;height:53px;list-style:none}summary:after{content:'';width:7px;height:7px;border:solid #687585;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-left:auto}details[open] summary:after{transform:rotate(225deg)}small,code{color:#738195;font:11px monospace}summary small{background:#eff2f6;padding:3px 6px;border-radius:4px}label{font-size:13px;color:#404e60;height:46px;gap:6px}input{margin-left:auto;accent-color:#ea581f}input[type=number]{width:92px;text-align:right;font:14px monospace;padding:8px 10px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}input:focus{outline:2px solid coral}article{min-width:0}nav{padding:0 16px;height:58px}nav button{border:none;padding:0 12px;height:100%;color:#657185;border-radius:0}nav button[class*=bg-blue]{color:#dc4b11;box-shadow:inset 0 -3px #f4652d}nav button[popovertarget]{height:33px;border:1px solid #dce2e8;border-radius:7px}#layers{margin:0;inset:140px 4% auto auto;width:210px}.stage{height:max(517px,calc(100dvh - 290px));background-color:#111e30;background-image:radial-gradient(#405066 .8px,transparent 1px);background-size:20px 20px;position:relative;color:#adbed1;font:11px monospace}#viewportContainer,#cadSvg{height:100%;width:100%;cursor:grab;touch-action:none}#cadSvg:active{cursor:grabbing}.stage> :not(:first-child){position:absolute;pointer-events:none}.hud{top:21px;left:20px;letter-spacing:1px}.stage .zoom{pointer-events:auto;right:16px;bottom:16px;background:#223247;border:1px solid #435267;border-radius:8px;color:white;gap:4px;font-size:12px}.zoom button{background:none;border:0;font-size:18px;padding:8px 12px}.zoom button:hover{background:#34465c}.zoom button:last-child{border-left:1px solid #435267}.axis{bottom:19px;left:23px;color:#78c7e8}.hint{bottom:25px;left:50%;transform:translateX(-50%)}footer{margin-top:16px;display:grid;grid-template-columns:repeat(6,1fr);padding:22px 0;color:#627184;font-size:12px}footer div{padding-left:12%;border-right:1px solid #e1e6ed}strong{display:block;font-size:clamp(14px,1.22vw,21px);color:#172337;margin-top:9px}#statusBox{font-size:12px;margin-top:12px}.hidden{display:none!important}#validationAlert,#feedback{color:#be4211}dialog{width:min(490px,95%);overflow:auto;padding:24px;color:inherit}dialog::backdrop{background:#10203588}dialog h2{padding:8px 0}dialog button,dialog input{margin:10px 0}dialog input{width:100%}pre{overflow:auto}
+@media(max-width:1120px){main{grid-template-columns:320px 1fr;gap:12px}footer{grid-template-columns:repeat(3,1fr);row-gap:15px}nav{gap:2px;padding:0 6px}nav button{padding:0 7px}.hint{display:none}}
+@media(max-width:850px){main{display:flex;flex-direction:column;margin:10px auto}aside{width:100%}article{order:-1}.stage{height:52vh;min-height:370px}.ready{display:none}header{flex-wrap:wrap;height:auto;padding:10px;gap:6px}header button{padding:8px;font-size:12px}h1{font-size:17px}nav button{font-size:11px;padding:0 4px}nav button svg{display:none}footer{margin-top:8px;padding:12px 0;font-size:11px}footer div{padding-left:7px}.hud{font-size:9px;top:12px}.zoom{bottom:6px!important}}
+.hint{top:21px;right:20px;bottom:auto;left:auto;transform:none}@media(max-width:1250px){.hint{display:none}}
+#dimSettings select{background:white;border:1px solid #d5dce4;border-radius:6px;font:13px Arial;color:#243242;padding:7px;margin-left:auto;width:123px}
+.refTag{font:12px/1.6 monospace;color:#536579;margin:0 0 6px}
+#dimensionInfo{font-size:11px;color:#a73c0b;background:#fff2ea;border-radius:4px;padding:3px 5px}
+#refReset{color:#b84712;font-size:12px;margin:6px 0;padding:7px 11px}
+.hud{letter-spacing:0}.hint{top:auto;bottom:20px;left:50%;right:auto;transform:translateX(-50%)}
+@media(max-width:500px){.hud{left:10px;top:8px}.axis{bottom:10px}.stage .zoom{bottom:8px;right:8px}}
+</style><header><b class=logo><svg width=24 height=24 viewBox="0 0 24 24"><path fill="white" d="M2 2H22V6L15 8V16L22 18V22H2V18L9 16V8L2 6Z"/></svg></b><h1>I-Girder Generator</h1><span class=ready>●　Live preview</span><div class=push></div><button id="excel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H21V21H14M14 9H21M14 15H21M2 5H14V19H2ZM6 9L10 15M10 9L6 15"/></svg>Excel Online</button><button id="btnLocalDxf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M4 15V21H20V15"/></svg>Download DXF</button></header><main><aside><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7H8M12 7H21M3 17H14M18 17H21M8 4H12V10H8ZM14 14H18V20H14Z"/></svg>Parameters<button title="Reset to default" onclick="restoreFormat();applyPreset('default')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4V10H10M4 10A8 8 0 1 1 5 17"/></svg></button></h2><div class=presets><button class="preset-btn bg-blue-600" data-preset="default">Default<small>19.3 m</small></button><button class="preset-btn " data-preset="long">Long span<small>30 m</small></button><button class="preset-btn " data-preset="compact">Compact<small>14 m</small></button></div><div class=hidden id=validationAlert><ul id=validationList></ul></div><details open><summary>Cross-section<small>mm</small></summary><label>Top flange width <code>BT</code><input class=param-input type=number id="BT" step="any" value="1000" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom flange width <code>BB</code><input class=param-input type=number id="BB" step="any" value="800" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Web width <code>WT</code><input class=param-input type=number id="WT" step="any" value="275" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Top flange thickness <code>TT</code><input class=param-input type=number id="TT" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Top haunch depth <code>TH</code><input class=param-input type=number id="TH" step="any" value="100" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Web height <code>VW</code><input class=param-input type=number id="VW" step="any" value="600" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom haunch depth <code>BH</code><input class=param-input type=number id="BH" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom flange thickness <code>TB</code><input class=param-input type=number id="TB" step="any" value="200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details ><summary>Plan & elevation</summary><label>Overall length <code>L</code><input class=param-input type=number id="L" step="any" value="19300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>End outside width <code>EW</code><input class=param-input type=number id="EW" step="any" value="850" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Internal width <code>CW</code><input class=param-input type=number id="CW" step="any" value="300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>End straight length <code>EL</code><input class=param-input type=number id="EL" step="any" value="1200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Transition length <code>TL</code><input class=param-input type=number id="TL" step="any" value="1650" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Ribs per transition <code>RC</code><input class=param-input type=number id="RC" step="1" min="0" max="100" value="10" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details id=dimSettings><summary>Dimension styles <small id=dimensionInfo></small></summary><div class=refTag>AM_ISA_SKANT · 2 mm plotted text</div><label>Cross-section<select id="sectionScale"><option value="10" >1:10 · 10A</option><option value="30" selected>1:30 · 30A</option><option value="50" >1:50 · 50A</option><option value="60" >1:60 · 60A</option><option value="80" >1:80 · 80A</option><option value="90" >1:90 · 90A</option></select></label><label>Plan &amp; elevation<select id="spanScale"><option value="10" >1:10 · 10A</option><option value="30" >1:30 · 30A</option><option value="50" >1:50 · 50A</option><option value="60" >1:60 · 60A</option><option value="80" >1:80 · 80A</option><option value="90" selected>1:90 · 90A</option></select></label><label>Dimension ends<select id=dimEnds><option value=auto>Automatic</option><option value=arrow>Filled arrows</option><option value=dot>Dots</option></select></label><button id=refReset type=button>Restore DWG settings</button></details><details ><summary>Material & annotations</summary><label>Density (kg/m³) <code></code><input class=param-input type=number id="concreteDensity" step="any" value="2500" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Note height (mm) <code>TXT</code><input class=param-input type=number id="TXT" step="any" value="30" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Dimension offset (mm) <code>OFF</code><input class=param-input type=number id="OFF" step="any" value="250" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Note scale <code>S</code><input class=param-input type=number id="S" step="any" value="1" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details><summary>Drawing output</summary><label>Cross-section<input type=checkbox id=includeSection checked></label><label>Plan & elevation<input type=checkbox id=includePlanAndElevation checked></label></details></aside><article><section><nav><button class="view-tab bg-blue-600" data-view=section>Cross-section</button><button class="view-tab " data-view=plan>Plan</button><button class="view-tab " data-view=elevation>Elevation</button><button class="view-tab " data-view=all>All views</button><div class=push></div><button popovertarget=layers><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg>Layers</button><div popover id=layers><label>Girder outline<input type=checkbox class=layer-toggle data-layer=GIRDER_OUTLINE checked></label><label>Centreline<input type=checkbox class=layer-toggle data-layer=CENTRELINE checked></label><label>Dimensions<input type=checkbox class=layer-toggle data-layer=DIMENSIONS checked></label><label>Annotations<input type=checkbox class=layer-toggle data-layer=ANNOTATIONS checked></label><label>Detail lines<input type=checkbox class=layer-toggle data-layer=DETAIL_LINES checked></label></div></nav><div class=stage><div id=viewportContainer><svg id=cadSvg><g id=cadRoot></g></svg></div><span class=hud>mm　/　<span id=hudScale></span></span><div class=zoom><button id=btnZoomOut title="Zoom out">−</button><span id=hudZoom></span><button id=btnZoomIn title="Zoom in">+</button><button id=btnResetZoom title="Fit drawing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div><div class=axis>Y<br>↑<br>└──→ X</div><span class=hint>Scroll to zoom　·　Drag to pan</span></div></section><footer><div>Total height<strong id=kpiH></strong></div><div>Central length<strong id=kpiCL></strong></div><div>Top projection<strong id=kpiTP></strong></div><div>Bottom projection<strong id=kpiBP></strong></div><div>Section area<strong id=kpiArea></strong></div><div>Self-weight<strong id=kpiWeight></strong></div></footer><div id=statusBox role=status><span id=statusDot></span><b id=statusTitle></b> <span id=statusMessage></span><button class=hidden id=btnDownloadAgain>Re-download</button></div></article></main>
+<dialog id=bridge><button style="float:right" onclick="bridge.close()">Close</button><h2>Excel Online</h2><p>Power Automate trigger URL · Saved locally</p><input id=webhookUrl type=url placeholder="https://…"><button id=btnSendExcel><span id=spinnerExcel class=hidden>…</span><span id=iconExcel></span><span id=btnSendExcelText>Send to Excel & download DXF</span></button><button id=btnToggleSchema>Request schema</button><div class=hidden id=schemaPanel><button id=btnCopySchema>Copy schema</button><pre id=schemaCode></pre></div><button id=btnToggleInspector>JSON payload <span id=chevronInspector>⌄</span></button><div class=hidden id=inspectorBody><button id=btnCopyPayload>Copy JSON</button><pre id=payloadPreview></pre></div><div id=feedback></div></dialog><script>
     // ===========================================================
     // PRESETS & STATE
     // ===========================================================
@@ -540,14 +52,14 @@
       DETAIL_LINES: true
     };
 
-    let activeView = "all"; // "all" | "section" | "plan" | "elevation"
+    let activeView = "section"; // "all" | "section" | "plan" | "elevation"
     let baseViewBox = { x: -500, y: -500, w: 1000, h: 1000 };
     let currentViewBox = { x: -500, y: -500, w: 1000, h: 1000 };
     let isPanning = false;
     let panStart = { x: 0, y: 0 };
 
     let lastDxfContent = null;
-    let lastDxfFilename = "I_Girder_Unified.dxf";
+    let lastDxfFilename = "I_Girder_SKANT.dxf";
 
     // DOM Elements
     const cadSvg = document.getElementById("cadSvg");
@@ -600,7 +112,16 @@
     // ===========================================================
     // INITIALIZATION
     // ===========================================================
+    function restoreFormat() {
+      document.getElementById("sectionScale").value=30;
+      document.getElementById("spanScale").value=90;
+      document.getElementById("dimEnds").value="auto";
+    }
+
     function init() {
+      document.querySelectorAll("#dimSettings select").forEach(el=>el.addEventListener("change",()=>updateApp(true)));
+      document.getElementById("refReset").onclick=()=>{restoreFormat();updateApp(true)};
+
       document.getElementById("schemaCode").textContent = JSON.stringify(POWER_AUTOMATE_SCHEMA, null, 2);
 
       try {
@@ -729,9 +250,9 @@
         ["TB", "Bottom Flange Thickness (TB)"],
         ["WT", "Central Web Width (WT)"],
         ["concreteDensity", "Concrete Density"],
-        ["TXT", "Dimension Text Height (TXT)"],
+        ["TXT", "Note height (TXT)"],
         ["OFF", "Dimension Offset (OFF)"],
-        ["S", "Annotation Scale Factor (S)"]
+        ["S", "Note scale (S)"]
       ];
       for (const [k, label] of positiveCore) {
         if (isNaN(p[k]) || p[k] <= 0) errors.push(`${label} must be greater than 0.`);
@@ -783,9 +304,9 @@
     function buildDrawingModel(p) {
       const H = p.TT + p.TH + p.VW + p.BH + p.TB;
       const CL = p.L - 2 * p.EL - 2 * p.TL;
-      const annTxt = p.TXT * p.S;
 
-      const yElevBottom = -(p.EW / 2 + 1200 + H + 800);
+
+      const yElevBottom = -((p.includePlanAndElevation || Number.isFinite(p.EW) ? p.EW : 0) / 2 + 1200 + H + 800);
       const secCenterX = -(Math.max(p.BT, p.BB) / 2 + 6 * p.OFF + 600);
 
       const x1 = p.EL;
@@ -818,25 +339,12 @@
           [cx - BT / 2, y0 + H - TT]
         ];
 
-        for (let i = 0; i < pts.length; i++) {
-          const next = (i + 1) % pts.length;
-          addLine(sectionItems, pts[i][0], pts[i][1], pts[next][0], pts[next][1], "GIRDER_OUTLINE");
-        }
+        addPath(sectionItems, pts, "GIRDER_OUTLINE", true);
 
         addLine(sectionItems, cx, y0 - OFF * 0.5, cx, y0 + H + OFF * 0.5, "CENTRELINE");
 
-        addDimH(sectionItems, cx - BT / 2, cx + BT / 2, y0 + H, y0 + H + OFF, `BT = ${fmt(BT)}`, annTxt);
-        addDimH(sectionItems, cx - BB / 2, cx + BB / 2, y0, y0 - OFF, `BB = ${fmt(BB)}`, annTxt);
-        addDimH(sectionItems, cx - WT / 2, cx + WT / 2, y0 + TB + BH + VW / 2, y0 + TB + BH + VW / 2, `WT = ${fmt(WT)}`, annTxt);
-
-        addDimV(sectionItems, cx + BT / 2, y0, y0 + H, cx + BT / 2 + OFF, `H = ${fmt(H)}`, annTxt);
-        addDimV(sectionItems, cx + BT / 2, y0 + H - TT, y0 + H, cx + BT / 2 + 2 * OFF, `TT = ${fmt(TT)}`, annTxt);
-        addDimV(sectionItems, cx + WT / 2, y0 + H - TT - TH, y0 + H - TT, cx + BT / 2 + 3 * OFF, `TH = ${fmt(TH)}`, annTxt);
-        addDimV(sectionItems, cx + WT / 2, y0 + TB + BH, y0 + TB + BH + VW, cx + BT / 2 + 4 * OFF, `VW = ${fmt(VW)}`, annTxt);
-        addDimV(sectionItems, cx + WT / 2, y0 + TB, y0 + TB + BH, cx + BB / 2 + 2 * OFF, `BH = ${fmt(BH)}`, annTxt);
-        addDimV(sectionItems, cx + BB / 2, y0, y0 + TB, cx + BB / 2 + OFF, `TB = ${fmt(TB)}`, annTxt);
-
-        addText(sectionItems, "I-GIRDER CROSS-SECTION", cx - BT / 2, y0 + H + 3 * OFF, annTxt, "ANNOTATIONS");
+        sectionItems[sectionItems.length-1].axisScale=6;
+        sectionDimensions(sectionItems,p,cx,y0,H,viewFormat(true));
       }
 
       // --- SECTION 2: PLAN VIEW & SIDE ELEVATION ---
@@ -850,36 +358,19 @@
         const hw = WT / 2;
         const midX = (x2 + x3) / 2;
 
-        addLine(planItems, 0, yPlan - he, L, yPlan - he, "GIRDER_OUTLINE");
-        addLine(planItems, 0, yPlan + he, L, yPlan + he, "GIRDER_OUTLINE");
-        addLine(planItems, 0, yPlan - he, 0, yPlan + he, "GIRDER_OUTLINE");
-        addLine(planItems, L, yPlan - he, L, yPlan + he, "GIRDER_OUTLINE");
-
-        addLine(planItems, x1, yPlan - he, x2, yPlan - hc, "DETAIL_LINES");
-        addLine(planItems, x2, yPlan - hc, x3, yPlan - hc, "DETAIL_LINES");
-        addLine(planItems, x3, yPlan - hc, x4, yPlan - he, "DETAIL_LINES");
-
-        addLine(planItems, x1, yPlan + he, x2, yPlan + hc, "DETAIL_LINES");
-        addLine(planItems, x2, yPlan + hc, x3, yPlan + hc, "DETAIL_LINES");
-        addLine(planItems, x3, yPlan + hc, x4, yPlan + he, "DETAIL_LINES");
+        addPath(planItems, [[0,yPlan-he],[L,yPlan-he],[L,yPlan+he],[0,yPlan+he]], "GIRDER_OUTLINE", true);
+        for (const sign of [-1,1]) {
+          addPath(planItems, [[x1,yPlan+sign*he],[x2,yPlan+sign*hc],
+            [x3,yPlan+sign*hc],[x4,yPlan+sign*he]], "DETAIL_LINES", false);
+        }
 
         addLine(planItems, x2, yPlan + hw, x3, yPlan + hw, "CENTRELINE");
         addLine(planItems, x2, yPlan - hw, x3, yPlan - hw, "CENTRELINE");
         addLine(planItems, 0, yPlan, L, yPlan, "CENTRELINE");
 
-        addText(planItems, "PLAN OF I-GIRDER", 0, he + 800, annTxt, "ANNOTATIONS");
-        addText(planItems, "ALL DIMENSIONS IN mm", 0, yPlan - he - 800, annTxt, "ANNOTATIONS");
-
-        addDimH(planItems, 0, L, -he, -he - 450, fmt(L), annTxt);
-        addDimH(planItems, 0, x1, he, he + 200, fmt(x1), annTxt);
-        addDimH(planItems, x1, x2, he, he + 200, fmt(x2 - x1), annTxt);
-        addDimH(planItems, x2, x3, he, he + 200, fmt(x3 - x2), annTxt);
-        addDimH(planItems, x3, x4, he, he + 200, fmt(x4 - x3), annTxt);
-        addDimH(planItems, x4, L, he, he + 200, fmt(L - x4), annTxt);
-
-        addDimV(planItems, 0, yPlan - he, yPlan + he, -OFF, fmt(EW), annTxt);
-        addDimV(planItems, midX, yPlan - hc, yPlan + hc, midX, fmt(CW), annTxt);
-        addDimV(planItems, midX, yPlan - hw, yPlan + hw, midX + OFF, fmt(WT), annTxt);
+        planItems[planItems.length-1].axisScale=12;
+        const stations=[0,x1,x2,x3,x4,L], spanFormat=viewFormat(false);
+        spanDimensions(planItems,p,spanFormat,-he,he,stations,true);
 
         // 2B. SIDE ELEVATION
         const y0 = yElevBottom;
@@ -889,10 +380,7 @@
         const yC = yB - VW;
         const yD = yC - BH;
 
-        addLine(elevationItems, 0, y0, L, y0, "GIRDER_OUTLINE");
-        addLine(elevationItems, 0, yTop, L, yTop, "GIRDER_OUTLINE");
-        addLine(elevationItems, 0, y0, 0, yTop, "GIRDER_OUTLINE");
-        addLine(elevationItems, L, y0, L, yTop, "GIRDER_OUTLINE");
+        addPath(elevationItems, [[0,y0],[L,y0],[L,yTop],[0,yTop]], "GIRDER_OUTLINE", true);
 
         addLine(elevationItems, 0, yA, L, yA, "DETAIL_LINES");
         addLine(elevationItems, 0, yB, L, yB, "DETAIL_LINES");
@@ -919,22 +407,7 @@
           }
         }
 
-        addText(elevationItems, "SIDE ELEVATION OF I-GIRDER", 0, yTop + 500, annTxt, "ANNOTATIONS");
-        addText(elevationItems, "ALL DIMENSIONS IN mm", 0, y0 - 800, annTxt, "ANNOTATIONS");
-
-        addDimH(elevationItems, 0, L, y0, y0 - 450, fmt(L), annTxt);
-        addDimH(elevationItems, 0, x1, yTop, yTop + 200, fmt(x1), annTxt);
-        addDimH(elevationItems, x1, x2, yTop, yTop + 200, fmt(x2 - x1), annTxt);
-        addDimH(elevationItems, x2, x3, yTop, yTop + 200, fmt(x3 - x2), annTxt);
-        addDimH(elevationItems, x3, x4, yTop, yTop + 200, fmt(x4 - x3), annTxt);
-        addDimH(elevationItems, x4, L, yTop, yTop + 200, fmt(L - x4), annTxt);
-
-        addDimV(elevationItems, L, y0, yTop, L + OFF, fmt(H), annTxt);
-        addDimV(elevationItems, L, yA, yTop, L + 2 * OFF, fmt(TT), annTxt);
-        addDimV(elevationItems, L, yB, yA, L + 2 * OFF, fmt(TH), annTxt);
-        addDimV(elevationItems, L, yC, yB, L + 2 * OFF, fmt(VW), annTxt);
-        addDimV(elevationItems, L, yD, yC, L + 2 * OFF, fmt(BH), annTxt);
-        addDimV(elevationItems, L, y0, yD, L + 2 * OFF, fmt(TB), annTxt);
+        spanDimensions(elevationItems,p,spanFormat,y0,yTop,stations,false);
       }
 
       return {
@@ -951,44 +424,155 @@
       list.push({ type: "LINE", x1, y1, x2, y2, layer });
     }
 
+    // Share a path across its SVG segments so DXF writes it only once.
+    function addPath(list, points, layer, closed) {
+      const path = {points, closed};
+      for (let i=0; i<points.length-(closed ? 0 : 1); i++) {
+        const [x1,y1] = points[i], [x2,y2] = points[(i+1)%points.length];
+        list.push({type:"LINE", x1,y1,x2,y2,layer,path});
+      }
+    }
+
     function addText(list, text, x, y, height, layer) {
       list.push({ type: "TEXT", text, x, y, height, layer });
     }
 
-    function addDimH(list, x1, x2, featureY, dimY, label, textHeight) {
-      const arrow = textHeight * 0.25;
-      const midX = (x1 + x2) / 2;
-      addLine(list, x1, dimY, x2, dimY, "DIMENSIONS");
-      addLine(list, x1, featureY, x1, dimY, "DIMENSIONS");
-      addLine(list, x2, featureY, x2, dimY, "DIMENSIONS");
-      addLine(list, x1, dimY, x1 + arrow, dimY + arrow, "DIMENSIONS");
-      addLine(list, x1, dimY, x1 + arrow, dimY - arrow, "DIMENSIONS");
-      addLine(list, x2, dimY, x2 - arrow, dimY + arrow, "DIMENSIONS");
-      addLine(list, x2, dimY, x2 - arrow, dimY - arrow, "DIMENSIONS");
-      addText(list, label, midX, dimY + textHeight * 0.3, textHeight, "DIMENSIONS");
+    // Reference DWG. Each view is true size; the style only scales annotations.
+    function viewFormat(section) {
+      const scale = Number(document.getElementById(section ? "sectionScale" : "spanScale").value);
+      return {
+        style: "AM_ISA_SKANT_"+scale+"A", scale, h:2*scale,
+        ext:[30,50,60].includes(scale)?1:0.75,
+        layer:section?"! DIM LINE":"!_DIM_LINE",
+        ends:document.getElementById("dimEnds").value
+      };
     }
 
-    function addDimV(list, featureX, y1, y2, dimX, label, textHeight) {
-      const arrow = textHeight * 0.25;
-      const midY = (y1 + y2) / 2;
-      addLine(list, dimX, y1, dimX, y2, "DIMENSIONS");
-      addLine(list, featureX, y1, dimX, y1, "DIMENSIONS");
-      addLine(list, featureX, y2, dimX, y2, "DIMENSIONS");
-      addLine(list, dimX, y1, dimX - arrow, y1 + arrow, "DIMENSIONS");
-      addLine(list, dimX, y1, dimX + arrow, y1 + arrow, "DIMENSIONS");
-      addLine(list, dimX, y2, dimX - arrow, y2 - arrow, "DIMENSIONS");
-      addLine(list, dimX, y2, dimX + arrow, y2 - arrow, "DIMENSIONS");
-      addText(list, label, dimX + textHeight * 0.5, midY, textHeight, "DIMENSIONS");
+    function addCaption(list, x, y, format, title) {
+      const s=format.scale;
+      list.push({type:"TEXT",layer:"ANNOTATIONS",text:title,x,y,height:3*s,caption:true,font:"Arial"});
+      list.push({type:"TEXT",layer:"ANNOTATIONS",text:"(SCALE 1:"+s+")",x,y:y-4.5*s,height:2*s,caption:true,font:"Standard"});
     }
 
-    // ===========================================================
+    // Project the feature points onto a horizontal or vertical measurement axis.
+    // A dimension and its block share the same geometry as the on-screen preview.
+    function measure(list, f, a, b, axis, vertical, opts={}) {
+      const {h,scale}=f, span=vertical ? b[1]-a[1] : b[0]-a[0];
+      if (span<=1e-8) return;
+      const first=vertical?a[1]:a[0], last=first+span;
+      const label=String(Number(span.toFixed(8)))+(opts.suffix||"");
+      const angle=vertical?90:0;
+      const world = (along,cross=0) => vertical?[axis-cross,along]:[along,axis+cross];
+      const dot=f.ends==="dot" || (f.ends==="auto" && !!opts.dot);
+      const marker=dot?scale:h;
+      const textWidth=label.length*h*0.72;
+      const outside=span<2*marker;
+      const shift=opts.shift || 0;
+      const center=(first+last)/2;
+      const edge=shift>0?last:first;
+      const clearance=opts.clearTo===undefined?0:Math.max(0,shift*(opts.clearTo-edge));
+      const along=shift ? edge+shift*(Math.max(marker,clearance)+scale+textWidth/2) : center;
+      const [tx,ty]=world(along,h);
+      const dim={a,b,base:world(last),angle,label,dot,tx,ty,format:f,
+        template:"<>"+(opts.suffix||""),moved:Boolean(shift)};
+      const add=g=>list.push({...g,layer:"DIMENSIONS",dimension:dim});
+      function segment([x1,y1],[x2,y2],ext=false) {
+        if (x1!==x2 || y1!==y2) add({type:"LINE",x1,y1,x2,y2,ext});
+      }
+      for (const [point,u] of [[a,first],[b,last]]) {
+        const from=vertical ? axis-point[0] : point[1]-axis;
+        const gap=f.ext*scale, sign=Math.sign(from);
+        if (Math.abs(from)>gap) segment(world(u,from-sign*gap),world(u,-sign*gap),true);
+      }
+      const trim=outside?0:marker;
+      segment(world(first+trim),world(last-trim));
+      for (const [u,dir] of [[first,1],[last,-1]]) {
+        const inward=outside?-dir:dir;
+        const tip=world(u), foot=u+marker*inward;
+        if (dot) {
+          add({type:"DOT",tip,r:marker/2,rotation:(angle+(inward>0?180:0))%360});
+        } else {
+          add({type:"ARROW",points:[world(foot,marker/6),world(foot,-marker/6),tip]});
+        }
+        if (shift===-dir || (outside && !opts.chain)) {
+          const end=shift===-dir ? along-dir*(textWidth/2+scale*0.6) : u-dir*2*marker;
+          segment(world(outside?foot:u),world(end));
+        }
+      }
+      add({type:"TEXT",x:tx,y:ty,text:label,height:h,angle});
+    }
+
+    function sectionDimensions(items,p,cx,y,H,f) {
+      const {BT,BB,WT,TT,TH,VW,BH,TB}=p;
+      const off=Math.max(p.OFF,5*f.scale), top=y+H;
+      const half=Math.max(BT,BB)/2;
+      const width=(w,v,at)=>measure(items,f,[cx-w/2,v],[cx+w/2,v],at,false);
+      width(BT,top,top+off);
+      width(BB,y,y-off);
+      const mid=y+TB+BH+VW/2;
+      measure(items,f,[cx-WT/2,mid],[cx+WT/2,mid],mid,false,{shift:1});
+      measure(items,f,[cx+BB/2,y],[cx+BT/2,top],cx+half+off,true);
+      const ys=[y,y+TB,y+TB+BH,top-TT-TH,top-TT,top];
+      const xs=[BB,BB,WT,WT,BT,BT].map(w=>cx-w/2);
+      const left=cx-half-off;
+      for(let i=0;i<5;i++) {
+        const size=ys[i+1]-ys[i], edge=i===0||i===4;
+        const dot=size<4.25*f.scale;
+        const small=size < f.h*(String(Number(size.toFixed(8))).length*.72+.25);
+        const stagger=!edge && i!==2 && small;
+        measure(items,f,[xs[i],ys[i]],[xs[i+1],ys[i+1]],
+          left-(stagger?f.h*2.3:0),true,
+          {chain:true,dot,shift:small && edge?(i===0?-1:1):0});
+      }
+      addCaption(items,cx,y-off-f.scale*4.4,f,"I-GIRDER CROSS-SECTION");
+    }
+
+    function spanDimensions(items,p,f,y,top,stations,plan) {
+      const {L,CW,WT,TB,BH,TH,TT}=p;
+      const s=f.scale, d=Math.max(5*s,p.OFF);
+      const base=y-6*s;
+      measure(items,f,[0,y],[L,y],base,false,plan?{}:{suffix:" (LENGTH OF GIRDER)"});
+      const heights=plan?[top,top,CW/2,CW/2,top,top]:Array(6).fill(top);
+      const centralChars=Math.max(String(CW).length,String(WT).length);
+      const rail=top+(plan?Math.max(8,3+1.5*centralChars):2.5)*s;
+      for (let i=0;i<5;i++) {
+        const a=stations[i], b=stations[i+1];
+        measure(items,f,[a,heights[i]],[b,heights[i+1]],rail,false,{dot:b-a<5*s,chain:true});
+      }
+      if (plan) {
+        measure(items,f,[0,y],[0,top],-1.7*d,true);
+        const mid=L/2;
+        for (const [w,dir] of [[CW,-1],[WT,1]]) {
+          const x=mid+dir*d;
+          measure(items,f,[x,-w/2],[x,w/2],x,true,{dot:true,shift:1,clearTo:top});
+        }
+      } else {
+        const ys=[y,y+TB,y+TB+BH,top-TT-TH,top-TT,top];
+        measure(items,f,[L,y],[L,top],L+4*d,true);
+        for(let i=0;i<5;i++) {
+          const size=ys[i+1]-ys[i], outer=i===0 || i===4;
+          const x=L+(outer?1:(i===2?3:2))*d;
+          measure(items,f,[L,ys[i]],[L,ys[i+1]],x,true,{
+            chain:true, dot:!outer && size<5*s,clearTo:i<2?y:top,
+            shift:size<3.2*f.h && i!==2 ? (i<2?-1:1):0
+          });
+        }
+      }
+      addCaption(items,L/2,base-3.5*s,f,plan?"PLAN OF I-GIRDER":"SIDE ELEVATION OF I-GIRDER");
+      addText(items,"ALL DIMENSIONS IN mm",0,base-4*s,p.TXT*p.S,"ANNOTATIONS");
+    }
+
     // UPDATE UI, KPIs & SVG RENDERER
     // ===========================================================
     function updateApp(resetCamera = false) {
       const p = getPayload();
       payloadPreview.textContent = JSON.stringify(p, null, 2);
-      document.getElementById("hudScale").textContent = isNaN(p.S) ? "-" : fmt(p.S);
-
+      const sec=viewFormat(true), span=viewFormat(false);
+      const current=activeView==="section"?sec:span;
+      document.getElementById("hudScale").textContent=activeView==="all"?
+          [p.includeSection?"Section 1:"+sec.scale:"",p.includePlanAndElevation?"Plan & elevation 1:"+span.scale:""].filter(Boolean).join("   ·   ")
+          :current.style+"   /   1:"+current.scale;
+      document.getElementById("dimensionInfo").textContent="1:"+sec.scale+"  /  1:"+span.scale;
       const errors = validatePayload(p);
       if (errors.length > 0) {
         validationAlert.classList.remove("hidden");
@@ -1047,54 +631,50 @@
       renderItemsToSvg(itemsToRender, resetCamera);
     }
 
-    function renderItemsToSvg(items, resetCamera) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    function itemBounds(g) {
+      if (g.type==="LINE") return [[g.x1,g.y1],[g.x2,g.y2]];
+      if (g.type==="ARROW") return g.points;
+      if (g.type==="DOT") return [[g.tip[0]-g.r,g.tip[1]-g.r],[g.tip[0]+g.r,g.tip[1]+g.r]];
+      const w=g.height*g.text.length*.8, h=g.height*1.4;
+      if(g.angle) return [[g.x-h/2,g.y-w/2],[g.x+h/2,g.y+w/2]];
+      const x=g.x-((g.dimension||g.caption)?w/2:0);
+      return [[x,g.y-h/2],[x+w,g.y+h/2]];
+    }
 
-      // Compute full bounding box across all items (even hidden layers so camera doesn't jump)
-      for (const item of items) {
-        if (item.type === "LINE") {
-          const sx1 = item.x1, sy1 = -item.y1;
-          const sx2 = item.x2, sy2 = -item.y2;
-          minX = Math.min(minX, sx1, sx2);
-          maxX = Math.max(maxX, sx1, sx2);
-          minY = Math.min(minY, sy1, sy2);
-          maxY = Math.max(maxY, sy1, sy2);
-        } else if (item.type === "TEXT") {
-          const sx = item.x, sy = -item.y;
-          const estW = item.text.length * item.height * 0.65;
-          minX = Math.min(minX, sx - estW * 0.5);
-          maxX = Math.max(maxX, sx + estW);
-          minY = Math.min(minY, sy - item.height * 1.4);
-          maxY = Math.max(maxY, sy + item.height * 0.5);
+    function renderItemsToSvg(items,resetCamera) {
+      const pts=items.flatMap(itemBounds);
+      const xs=pts.map(p=>p[0]), ys=pts.map(p=>-p[1]);
+      const x=Math.min(...xs), y=Math.min(...ys);
+      const w=Math.max(...xs)-x, h=Math.max(...ys)-y;
+      const sw=Math.max(w,h)*.0012;
+      const ink="#ff902f", ext="#61dfe8", value="#dfff7f";
+      const shape=ps=>ps.map(([x,y])=>x+","+(-y)).join(" ");
+      const section=activeView==="section";
+      let html="";
+      if(section && layerVisibility.GIRDER_OUTLINE && layerVisibility.DETAIL_LINES) {
+        const outline=items.find(g=>g.path && g.path.closed);
+        if(outline) html+='<defs><pattern id="hatch" width="24" height="24" patternUnits="userSpaceOnUse"><path stroke="#6384a4" stroke-width="2" d="M0 24L24 0"/></pattern></defs><polygon points="'+shape(outline.path.points)+'" fill="url(#hatch)"/>';
+      }
+      for(const g of items) {
+        if(!layerVisibility[g.layer]) continue;
+        const sty=LAYER_STYLES[g.layer], dim=g.dimension;
+        if(g.type==="LINE") {
+          const color=dim?(g.ext?ext:ink):g.axisScale?"#df7fff":g.layer==="CENTRELINE"?"#46bcb8":sty.color;
+          const width=dim?sw*.7:g.layer==="GIRDER_OUTLINE"?sw*1.7:sw*.9;
+          html+='<line x1="'+g.x1+'" y1="'+(-g.y1)+'" x2="'+g.x2+'" y2="'+(-g.y2)+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(g.axisScale?[25,5,5,5,5,5].map(k=>k*g.axisScale).join(' '):'none')+'"/>';
+        } else if(g.type==="ARROW") {
+          html+='<polygon points="'+shape(g.points)+'" fill="'+ink+'"/>';
+        } else if(g.type==="DOT") {
+          html+='<circle cx="'+g.tip[0]+'" cy="'+(-g.tip[1])+'" r="'+g.r+'" fill="'+ink+'"/>';
+        } else if(g.type==="TEXT") {
+          const align=dim||g.caption?"middle":"start",color=dim?value:ext;
+          const text=escapeXml(g.text);
+          html+='<text transform="translate('+g.x+' '+(-g.y)+') rotate('+(-(g.angle||0))+')" fill="'+color+'" font-family="Arial, sans-serif" font-size="'+g.height*1.28+'" text-anchor="'+align+'" dominant-baseline="central"'+(g.caption?' text-decoration="underline"':'')+'>'+text+'</text>';
         }
       }
-
-      const spanW = Math.max(maxX - minX, 100);
-      const spanH = Math.max(maxY - minY, 100);
-      const strokeBase = Math.max(spanW, spanH) * 0.0016;
-
-      let svgHtml = "";
-      for (const item of items) {
-        if (!layerVisibility[item.layer]) continue;
-        const style = LAYER_STYLES[item.layer] || { color: "#ffffff", dash: "" };
-
-        if (item.type === "LINE") {
-          const sw = item.layer === "GIRDER_OUTLINE" ? strokeBase * 1.45 : strokeBase;
-          const dashAttr = style.dash ? `stroke-dasharray="${style.dash}"` : "";
-          svgHtml += `<line x1="${item.x1}" y1="${-item.y1}" x2="${item.x2}" y2="${-item.y2}" stroke="${style.color}" stroke-width="${sw}" stroke-linecap="round" ${dashAttr} />`;
-        } else if (item.type === "TEXT") {
-          const isTitle = item.layer === "ANNOTATIONS" && item.text.includes("I-GIRDER");
-          const fs = isTitle ? item.height * 1.35 : item.height;
-          const anchor = item.layer === "DIMENSIONS" && item.text.includes("=") ? "middle" : "start";
-          svgHtml += `<text x="${item.x}" y="${-item.y}" fill="${style.color}" font-family="JetBrains Mono, monospace" font-size="${fs}" font-weight="${isTitle ? "600" : "400"}" text-anchor="${anchor}">${escapeXml(item.text)}</text>`;
-        }
-      }
-
-      cadRoot.innerHTML = svgHtml;
-
-      const padX = spanW * 0.07;
-      const padY = spanH * 0.09;
-      setBaseViewBox(minX - padX, minY - padY, spanW + padX * 2, spanH + padY * 2, resetCamera);
+      cadRoot.innerHTML=html;
+      const padX=w*.047,padY=h*(section ? .098 : .1);
+      setBaseViewBox(x-padX,y-padY,w+2*padX,h+2*padY,resetCamera);
     }
 
     function setActiveView(view) {
@@ -1183,58 +763,158 @@
     }
 
     // ===========================================================
-    // AUTOCAD ASCII DXF GENERATOR (EXACT MATCH TO OFFICE SCRIPT)
+    // AUTOCAD ASCII DXF GENERATOR
     // ===========================================================
-    function generateDxfString(p) {
-      const model = buildDrawingModel(p);
-      const entityLines = [];
+    // AC1015 drawing skeleton generated with ezdxf 1.4.5. Handles below 100 (hex) are reserved.
+    const dxfTemplate = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1015\n  9\n$ACADMAINTVER\n 70\n6\n  9\n$DWGCODEPAGE\n  3\nANSI_1252\n  9\n$INSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$EXTMIN\n 10\n@MINX@\n 20\n@MINY@\n 30\n0.0\n  9\n$EXTMAX\n 10\n@MAXX@\n 20\n@MAXY@\n 30\n0.0\n  9\n$LIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$LIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$ORTHOMODE\n 70\n0\n  9\n$REGENMODE\n 70\n1\n  9\n$FILLMODE\n 70\n1\n  9\n$QTEXTMODE\n 70\n0\n  9\n$MIRRTEXT\n 70\n1\n  9\n$LTSCALE\n 40\n10.0\n  9\n$ATTMODE\n 70\n1\n  9\n$TEXTSIZE\n 40\n2.5\n  9\n$TRACEWID\n 40\n1.0\n  9\n$TEXTSTYLE\n  7\nStandard\n  9\n$CLAYER\n  8\n0\n  9\n$CELTYPE\n  6\nByLayer\n  9\n$CECOLOR\n 62\n256\n  9\n$CELTSCALE\n 40\n1.0\n  9\n$DISPSILH\n 70\n0\n  9\n$DIMSCALE\n 40\n@SCALE@\n  9\n$DIMASZ\n 40\n2.0\n  9\n$DIMEXO\n 40\n@EXT@\n  9\n$DIMDLI\n 40\n6.0\n  9\n$DIMRND\n 40\n0.0\n  9\n$DIMDLE\n 40\n0.0\n  9\n$DIMEXE\n 40\n@EXT@\n  9\n$DIMTP\n 40\n0.1\n  9\n$DIMTM\n 40\n0.1\n  9\n$DIMTXT\n 40\n2.0\n  9\n$DIMCEN\n 40\n0.0\n  9\n$DIMTSZ\n 40\n0.0\n  9\n$DIMTOL\n 70\n0\n  9\n$DIMLIM\n 70\n0\n  9\n$DIMTIH\n 70\n0\n  9\n$DIMTOH\n 70\n0\n  9\n$DIMSE1\n 70\n0\n  9\n$DIMSE2\n 70\n0\n  9\n$DIMTAD\n 70\n1\n  9\n$DIMZIN\n 70\n9\n  9\n$DIMBLK\n  1\n\n  9\n$DIMASO\n 70\n1\n  9\n$DIMSHO\n 70\n1\n  9\n$DIMPOST\n  1\n\n  9\n$DIMAPOST\n  1\n\"\n  9\n$DIMALT\n 70\n0\n  9\n$DIMALTD\n 70\n2\n  9\n$DIMALTF\n 40\n0.0393701\n  9\n$DIMLFAC\n 40\n1.0\n  9\n$DIMTOFL\n 70\n1\n  9\n$DIMTVP\n 40\n0.0\n  9\n$DIMTIX\n 70\n0\n  9\n$DIMSOXD\n 70\n0\n  9\n$DIMSAH\n 70\n0\n  9\n$DIMBLK1\n  1\n\n  9\n$DIMBLK2\n  1\n\n  9\n$DIMSTYLE\n  2\n@ACTIVE@\n  9\n$DIMCLRD\n 70\n256\n  9\n$DIMCLRE\n 70\n4\n  9\n$DIMCLRT\n 70\n61\n  9\n$DIMTFAC\n 40\n0.71\n  9\n$DIMGAP\n 40\n1.0\n  9\n$DIMJUST\n 70\n0\n  9\n$DIMSD1\n 70\n0\n  9\n$DIMSD2\n 70\n0\n  9\n$DIMTOLJ\n 70\n0\n  9\n$DIMTZIN\n 70\n8\n  9\n$DIMALTZ\n 70\n0\n  9\n$DIMALTTZ\n 70\n0\n  9\n$DIMUPT\n 70\n0\n  9\n$DIMDEC\n 70\n8\n  9\n$DIMTDEC\n 70\n8\n  9\n$DIMALTU\n 70\n2\n  9\n$DIMALTTD\n 70\n2\n  9\n$DIMTXSTY\n  7\nStandard\n  9\n$DIMAUNIT\n 70\n0\n  9\n$DIMADEC\n 70\n8\n  9\n$DIMALTRND\n 40\n0.0\n  9\n$DIMAZIN\n 70\n2\n  9\n$DIMDSEP\n 70\n46\n  9\n$DIMATFIT\n 70\n3\n  9\n$DIMFRAC\n 70\n0\n  9\n$DIMLDRBLK\n  1\n\n  9\n$DIMLUNIT\n 70\n2\n  9\n$DIMLWD\n 70\n-1\n  9\n$DIMLWE\n 70\n-1\n  9\n$DIMTMOVE\n 70\n0\n  9\n$LUNITS\n 70\n2\n  9\n$LUPREC\n 70\n4\n  9\n$SKETCHINC\n 40\n1.0\n  9\n$FILLETRAD\n 40\n10.0\n  9\n$AUNITS\n 70\n0\n  9\n$AUPREC\n 70\n2\n  9\n$MENU\n  1\n.\n  9\n$ELEVATION\n 40\n0.0\n  9\n$PELEVATION\n 40\n0.0\n  9\n$THICKNESS\n 40\n0.0\n  9\n$LIMCHECK\n 70\n0\n  9\n$CHAMFERA\n 40\n0.0\n  9\n$CHAMFERB\n 40\n0.0\n  9\n$CHAMFERC\n 40\n0.0\n  9\n$CHAMFERD\n 40\n0.0\n  9\n$SKPOLY\n 70\n0\n  9\n$TDCREATE\n 40\n2461392.5742129628\n  9\n$TDUCREATE\n 40\n2458532.153996898\n  9\n$TDUPDATE\n 40\n2461392.5742129628\n  9\n$TDUUPDATE\n 40\n2458532.1544311\n  9\n$TDINDWG\n 40\n0.0\n  9\n$TDUSRTIMER\n 40\n0.0\n  9\n$USRTIMER\n 70\n1\n  9\n$ANGBASE\n 50\n0.0\n  9\n$ANGDIR\n 70\n0\n  9\n$PDMODE\n 70\n0\n  9\n$PDSIZE\n 40\n0.0\n  9\n$PLINEWID\n 40\n0.0\n  9\n$SPLFRAME\n 70\n0\n  9\n$SPLINETYPE\n 70\n6\n  9\n$SPLINESEGS\n 70\n8\n  9\n$HANDSEED\n  5\n@SEED@\n  9\n$SURFTAB1\n 70\n6\n  9\n$SURFTAB2\n 70\n6\n  9\n$SURFTYPE\n 70\n6\n  9\n$SURFU\n 70\n6\n  9\n$SURFV\n 70\n6\n  9\n$UCSBASE\n  2\n\n  9\n$UCSNAME\n  2\n\n  9\n$UCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$UCSORTHOREF\n  2\n\n  9\n$UCSORTHOVIEW\n 70\n0\n  9\n$UCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSBASE\n  2\n\n  9\n$PUCSNAME\n  2\n\n  9\n$PUCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$PUCSORTHOREF\n  2\n\n  9\n$PUCSORTHOVIEW\n 70\n0\n  9\n$PUCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$USERI1\n 70\n0\n  9\n$USERI2\n 70\n0\n  9\n$USERI3\n 70\n0\n  9\n$USERI4\n 70\n0\n  9\n$USERI5\n 70\n0\n  9\n$USERR1\n 40\n0.0\n  9\n$USERR2\n 40\n0.0\n  9\n$USERR3\n 40\n0.0\n  9\n$USERR4\n 40\n0.0\n  9\n$USERR5\n 40\n0.0\n  9\n$WORLDVIEW\n 70\n1\n  9\n$SHADEDGE\n 70\n3\n  9\n$SHADEDIF\n 70\n70\n  9\n$TILEMODE\n 70\n1\n  9\n$MAXACTVP\n 70\n64\n  9\n$PINSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PLIMCHECK\n 70\n0\n  9\n$PEXTMIN\n 10\n1e+20\n 20\n1e+20\n 30\n1e+20\n  9\n$PEXTMAX\n 10\n-1e+20\n 20\n-1e+20\n 30\n-1e+20\n  9\n$PLIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$PLIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$UNITMODE\n 70\n0\n  9\n$VISRETAIN\n 70\n1\n  9\n$PLINEGEN\n 70\n0\n  9\n$PSLTSCALE\n 70\n1\n  9\n$TREEDEPTH\n 70\n3020\n  9\n$CMLSTYLE\n  2\nStandard\n  9\n$CMLJUST\n 70\n0\n  9\n$CMLSCALE\n 40\n20.0\n  9\n$PROXYGRAPHICS\n 70\n1\n  9\n$MEASUREMENT\n 70\n1\n  9\n$CELWEIGHT\n370\n-1\n  9\n$ENDCAPS\n280\n0\n  9\n$JOINSTYLE\n280\n0\n  9\n$LWDISPLAY\n290\n0\n  9\n$INSUNITS\n 70\n4\n  9\n$HYPERLINKBASE\n  1\n\n  9\n$STYLESHEET\n  1\n\n  9\n$XEDIT\n290\n1\n  9\n$CEPSNTYPE\n380\n0\n  9\n$PSTYLEMODE\n290\n1\n  9\n$FINGERPRINTGUID\n  2\n@FINGERPRINTGUID@\n  9\n$VERSIONGUID\n  2\n@VERSIONGUID@\n  9\n$EXTNAMES\n290\n1\n  9\n$PSVPSCALE\n 40\n0.0\n  9\n$OLESTARTUP\n290\n0\n  0\nENDSEC\n  0\nSECTION\n  2\nCLASSES\n  0\nCLASS\n  1\nACDBDICTIONARYWDFLT\n  2\nAcDbDictionaryWithDefault\n  3\nObjectDBX Classes\n 90\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nSUN\n  2\nAcDbSun\n  3\nSCENEOE\n 90\n1153\n280\n0\n281\n0\n  0\nCLASS\n  1\nVISUALSTYLE\n  2\nAcDbVisualStyle\n  3\nObjectDBX Classes\n 90\n4095\n280\n0\n281\n0\n  0\nCLASS\n  1\nMATERIAL\n  2\nAcDbMaterial\n  3\nObjectDBX Classes\n 90\n1153\n280\n0\n281\n0\n  0\nCLASS\n  1\nSCALE\n  2\nAcDbScale\n  3\nObjectDBX Classes\n 90\n1153\n280\n0\n281\n0\n  0\nCLASS\n  1\nTABLESTYLE\n  2\nAcDbTableStyle\n  3\nObjectDBX Classes\n 90\n4095\n280\n0\n281\n0\n  0\nCLASS\n  1\nMLEADERSTYLE\n  2\nAcDbMLeaderStyle\n  3\nACDB_MLEADERSTYLE_CLASS\n 90\n4095\n280\n0\n281\n0\n  0\nCLASS\n  1\nDICTIONARYVAR\n  2\nAcDbDictionaryVar\n  3\nObjectDBX Classes\n 90\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nCELLSTYLEMAP\n  2\nAcDbCellStyleMap\n  3\nObjectDBX Classes\n 90\n1152\n280\n0\n281\n0\n  0\nCLASS\n  1\nMENTALRAYRENDERSETTINGS\n  2\nAcDbMentalRayRenderSettings\n  3\nSCENEOE\n 90\n1024\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBDETAILVIEWSTYLE\n  2\nAcDbDetailViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBSECTIONVIEWSTYLE\n  2\nAcDbSectionViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n280\n0\n281\n0\n  0\nCLASS\n  1\nRASTERVARIABLES\n  2\nAcDbRasterVariables\n  3\nISM\n 90\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBPLACEHOLDER\n  2\nAcDbPlaceHolder\n  3\nObjectDBX Classes\n 90\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nLAYOUT\n  2\nAcDbLayout\n  3\nObjectDBX Classes\n 90\n0\n280\n0\n281\n0\n  0\nENDSEC\n  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nVPORT\n  5\n8\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n  0\nVPORT\n  5\n45\n330\n8\n100\nAcDbSymbolTableRecord\n100\nAcDbViewportTableRecord\n  2\n*Active\n 70\n0\n 10\n0.0\n 20\n0.0\n 11\n1.0\n 21\n1.0\n 12\n@CX@\n 22\n@CY@\n 13\n0.0\n 23\n0.0\n 14\n0.5\n 24\n0.5\n 15\n0.5\n 25\n0.5\n 16\n0.0\n 26\n0.0\n 36\n1.0\n 17\n0.0\n 27\n0.0\n 37\n0.0\n 40\n@VIEW@\n 41\n1.34\n 42\n50.0\n 43\n0.0\n 44\n0.0\n 50\n0.0\n 51\n0.0\n 71\n0\n 72\n1000\n 73\n1\n 74\n3\n 75\n0\n 76\n0\n 77\n0\n 78\n0\n281\n0\n 65\n1\n110\n0.0\n120\n0.0\n130\n0.0\n111\n1.0\n121\n0.0\n131\n0.0\n112\n0.0\n122\n1.0\n132\n0.0\n 79\n0\n146\n0.0\n  0\nENDTAB\n  0\nTABLE\n  2\nLTYPE\n  5\n2\n330\n0\n100\nAcDbSymbolTable\n 70\n4\n  0\nLTYPE\n  5\n24\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByBlock\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n25\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByLayer\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n26\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nContinuous\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n43\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nPHANTOMX2\n 70\n0\n  3\nPhantom (2x)\n 72\n65\n 73\n6\n 40\n5.0\n 49\n2.5\n 74\n0\n 49\n-0.5\n 74\n0\n 49\n0.5\n 74\n0\n 49\n-0.5\n 74\n0\n 49\n0.5\n 74\n0\n 49\n-0.5\n 74\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nLAYER\n  5\n1\n330\n0\n100\nAcDbSymbolTable\n 70\n11\n  0\nLAYER\n  5\n27\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n0\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n  0\nLAYER\n  5\n28\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDefpoints\n 70\n0\n 62\n7\n  6\nContinuous\n290\n0\n370\n-3\n390\n13\n  0\nLAYER\n  5\n2F\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nGIRDER_OUTLINE\n 70\n0\n 62\n7\n  6\nContinuous\n370\n15\n390\n13\n  0\nLAYER\n  5\n30\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nCENTRELINE\n 70\n0\n 62\n3\n  6\nContinuous\n370\n-3\n390\n13\n  0\nLAYER\n  5\n31\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nANNOTATIONS\n 70\n0\n 62\n4\n  6\nContinuous\n370\n-3\n390\n13\n  0\nLAYER\n  5\n32\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETAIL_LINES\n 70\n0\n 62\n8\n  6\nContinuous\n370\n-3\n390\n13\n  0\nLAYER\n  5\n33\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n! DIM LINE\n 70\n0\n 62\n30\n  6\nContinuous\n370\n9\n390\n13\n  0\nLAYER\n  5\n34\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n!_DIM_LINE\n 70\n0\n 62\n30\n  6\nContinuous\n370\n9\n390\n13\n  0\nLAYER\n  5\n35\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n! TEXT\n 70\n0\n 62\n4\n  6\nContinuous\n370\n13\n390\n13\n  0\nLAYER\n  5\n36\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n! DATA TEXT\n 70\n0\n 62\n61\n  6\nContinuous\n370\n13\n390\n13\n  0\nLAYER\n  5\n44\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n!_CENTER_2\n 70\n0\n 62\n201\n  6\nPHANTOMX2\n370\n13\n390\n13\n  0\nENDTAB\n  0\nTABLE\n  2\nSTYLE\n  5\n5\n330\n0\n100\nAcDbSymbolTable\n 70\n2\n  0\nSTYLE\n  5\n29\n330\n5\n100\nAcDbSymbolTableRecord\n100\nAcDbTextStyleTableRecord\n  2\nStandard\n 70\n0\n 40\n0.0\n 41\n0.85\n 50\n0.0\n 71\n0\n 42\n120.0\n  3\nromans.shx\n  4\n\n  0\nSTYLE\n  5\n37\n330\n5\n100\nAcDbSymbolTableRecord\n100\nAcDbTextStyleTableRecord\n  2\nArial\n 70\n0\n 40\n200.0\n 41\n1.0\n 50\n0.0\n 71\n0\n 42\n0.2\n  3\narial.ttf\n  4\n\n  0\nENDTAB\n  0\nTABLE\n  2\nVIEW\n  5\n7\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nUCS\n  5\n6\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nAPPID\n  5\n3\n330\n0\n100\nAcDbSymbolTable\n 70\n3\n  0\nAPPID\n  5\n2A\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nACAD\n 70\n0\n  0\nAPPID\n  5\n46\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nHATCHBACKGROUNDCOLOR\n 70\n0\n  0\nAPPID\n  5\n47\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nEZDXF\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nDIMSTYLE\n  5\n4\n330\n0\n100\nAcDbSymbolTable\n 70\n7\n100\nAcDbDimStyleTable\n  0\nDIMSTYLE\n105\n2B\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nStandard\n 70\n0\n  3\n\n  4\n\n 40\n1.0\n 41\n2.5\n 42\n0.625\n 43\n3.75\n 44\n1.25\n 45\n0.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n140\n2.5\n141\n2.5\n142\n0.0\n143\n0.03937007874\n144\n1.0\n145\n0.0\n146\n1.0\n147\n0.625\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n8\n 79\n3\n170\n0\n171\n3\n172\n1\n173\n0\n174\n0\n175\n0\n176\n0\n177\n0\n178\n0\n179\n2\n271\n2\n272\n2\n273\n2\n274\n3\n275\n0\n276\n0\n277\n2\n278\n44\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-2\n372\n-2\n  0\nDIMSTYLE\n105\n38\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_10A\n 70\n0\n  3\n\n  4\n\"\n 40\n10.0\n 41\n2.0\n 42\n0.75\n 43\n6.0\n 44\n0.75\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nDIMSTYLE\n105\n39\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_30A\n 70\n0\n  3\n\n  4\n\"\n 40\n30.0\n 41\n2.0\n 42\n1.0\n 43\n6.0\n 44\n1.0\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nDIMSTYLE\n105\n3A\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_50A\n 70\n0\n  3\n\n  4\n\"\n 40\n50.0\n 41\n2.0\n 42\n1.0\n 43\n6.0\n 44\n1.0\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nDIMSTYLE\n105\n3B\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_60A\n 70\n0\n  3\n\n  4\n\"\n 40\n60.0\n 41\n2.0\n 42\n1.0\n 43\n6.0\n 44\n1.0\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nDIMSTYLE\n105\n3C\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_80A\n 70\n0\n  3\n\n  4\n\"\n 40\n80.0\n 41\n2.0\n 42\n0.75\n 43\n6.0\n 44\n0.75\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nDIMSTYLE\n105\n3D\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nAM_ISA_SKANT_90A\n 70\n0\n  3\n\n  4\n\"\n 40\n90.0\n 41\n2.0\n 42\n0.75\n 43\n6.0\n 44\n0.75\n 45\n0.0\n 46\n0.0\n 47\n0.1\n 48\n0.1\n140\n2.0\n141\n0.0\n142\n0.0\n143\n0.0393701\n144\n1.0\n145\n0.0\n146\n0.71\n147\n1.0\n148\n0.0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n9\n 79\n2\n 90\n1\n170\n0\n171\n2\n172\n1\n173\n0\n174\n0\n175\n0\n176\n256\n177\n4\n178\n61\n179\n8\n271\n8\n272\n8\n273\n2\n274\n2\n275\n0\n276\n0\n277\n2\n278\n46\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n340\n29\n371\n-1\n372\n-1\n  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n9\n330\n0\n100\nAcDbSymbolTable\n 70\n@COUNT@\n  0\nBLOCK_RECORD\n  5\n17\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Model_Space\n340\n1A\n  0\nBLOCK_RECORD\n  5\n1B\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Paper_Space\n340\n1E\n  0\nBLOCK_RECORD\n  5\n3E\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n_Dot\n340\n0\n@RECORDS@\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n  2\nBLOCKS\n  0\nBLOCK\n  5\n18\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Model_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Model_Space\n  1\n\n  0\nENDBLK\n  5\n19\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nBLOCK\n  5\n1C\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Paper_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Paper_Space\n  1\n\n  0\nENDBLK\n  5\n1D\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nBLOCK\n  5\n3F\n330\n3E\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n_Dot\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n_Dot\n  1\n\n  0\nLWPOLYLINE\n  5\n41\n330\n3E\n100\nAcDbEntity\n  8\n0\n  6\nByBlock\n 62\n0\n100\nAcDbPolyline\n 90\n2\n 70\n1\n 43\n0.5\n 10\n-0.25\n 20\n0.0\n 42\n1.0\n 10\n0.25\n 20\n0.0\n 42\n1.0\n  0\nLINE\n  5\n42\n330\n3E\n100\nAcDbEntity\n  8\n0\n  6\nByBlock\n 62\n0\n370\n-2\n100\nAcDbLine\n 10\n-0.5\n 20\n0.0\n 30\n0.0\n 11\n-1.0\n 21\n0.0\n 31\n0.0\n  0\nENDBLK\n  5\n40\n330\n3E\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n@BLOCKS@\n  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n@ENTITIES@\n  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n  0\nDICTIONARY\n  5\nA\n330\n0\n100\nAcDbDictionary\n281\n1\n  3\nACAD_COLOR\n350\nB\n  3\nACAD_GROUP\n350\nC\n  3\nACAD_LAYOUT\n350\nD\n  3\nACAD_MATERIAL\n350\nE\n  3\nACAD_MLEADERSTYLE\n350\nF\n  3\nACAD_MLINESTYLE\n350\n10\n  3\nACAD_PLOTSETTINGS\n350\n11\n  3\nACAD_PLOTSTYLENAME\n350\n12\n  3\nACAD_SCALELIST\n350\n14\n  3\nACAD_TABLESTYLE\n350\n15\n  3\nACAD_VISUALSTYLE\n350\n16\n  3\nEZDXF_META\n350\n2D\n  0\nDICTIONARY\n  5\nB\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nC\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nD\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nModel\n350\n1A\n  3\nLayout1\n350\n1E\n  0\nDICTIONARY\n  5\nE\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nByBlock\n350\n1F\n  3\nByLayer\n350\n20\n  3\nGlobal\n350\n21\n  0\nDICTIONARY\n  5\nF\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n2C\n  0\nDICTIONARY\n  5\n10\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n22\n  0\nDICTIONARY\n  5\n11\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nACDBDICTIONARYWDFLT\n  5\n12\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nNormal\n350\n13\n100\nAcDbDictionaryWithDefault\n340\n13\n  0\nACDBPLACEHOLDER\n  5\n13\n330\n12\n  0\nDICTIONARY\n  5\n14\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n15\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n16\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nLAYOUT\n  5\n1A\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n1024\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nModel\n 70\n1\n 71\n0\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n@MINX@\n 24\n@MINY@\n 34\n0.0\n 15\n@MAXX@\n 25\n@MAXY@\n 35\n0.0\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n17\n  0\nLAYOUT\n  5\n1E\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n0\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nLayout1\n 70\n1\n 71\n1\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n1e+20\n 24\n1e+20\n 34\n1e+20\n 15\n-1e+20\n 25\n-1e+20\n 35\n-1e+20\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n1B\n  0\nMATERIAL\n  5\n1F\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByBlock\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n20\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByLayer\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n21\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nGlobal\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMLINESTYLE\n  5\n22\n102\n{ACAD_REACTORS\n330\n10\n102\n}\n330\n10\n100\nAcDbMlineStyle\n  2\nStandard\n 70\n0\n  3\n\n 62\n256\n 51\n90.0\n 52\n90.0\n 71\n2\n 49\n0.5\n 62\n256\n  6\nBYLAYER\n 49\n-0.5\n 62\n256\n  6\nBYLAYER\n  0\nMLEADERSTYLE\n  5\n2C\n102\n{ACAD_REACTORS\n330\nF\n102\n}\n330\nF\n100\nAcDbMLeaderStyle\n179\n2\n170\n2\n171\n1\n172\n0\n 90\n2\n 40\n0.0\n 41\n0.0\n173\n1\n 91\n-1056964608\n 92\n-2\n290\n1\n 42\n2.0\n291\n1\n 43\n8.0\n  3\nStandard\n 44\n4.0\n300\n\n342\n29\n174\n1\n175\n1\n176\n0\n178\n1\n 93\n-1056964608\n 45\n4.0\n292\n0\n297\n0\n 46\n4.0\n 94\n-1056964608\n 47\n1.0\n 49\n1.0\n140\n1.0\n294\n1\n141\n0.0\n177\n0\n142\n1.0\n295\n0\n296\n0\n143\n3.75\n271\n0\n272\n9\n273\n9\n  0\nDICTIONARY\n  5\n2D\n330\nA\n100\nAcDbDictionary\n280\n1\n281\n1\n  3\nCREATED_BY_EZDXF\n350\n2E\n  3\nWRITTEN_BY_EZDXF\n350\n48\n  0\nDICTIONARYVAR\n  5\n2E\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-12-17T13:46:52.755964+00:00\n  0\nDICTIONARYVAR\n  5\n48\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-12-17T13:46:52.758841+00:00\n  0\nENDSEC\n  0\nEOF\n";
 
-      for (const item of model.allItems) {
-        if (item.type === "LINE") {
-          entityLines.push(
-            `0\nLINE\n8\n${item.layer}\n10\n${item.x1}\n20\n${item.y1}\n30\n0.0\n11\n${item.x2}\n21\n${item.y2}\n31\n0.0`
-          );
-        } else if (item.type === "TEXT") {
-          entityLines.push(
-            `0\nTEXT\n8\n${item.layer}\n10\n${item.x}\n20\n${item.y}\n30\n0.0\n40\n${item.height}\n1\n${item.text}`
-          );
+    function generateDxfString(p) {
+      const {allItems} = buildDrawingModel(p);
+      const current=viewFormat(!p.includePlanAndElevation);
+      const records = [], blocks = [], entities = [];
+      const dimensions = new Map(), writtenPaths = new Set();
+      // These are the model space and block table handles from the drawing template.
+      const model = "17", blockTable = "9";
+      let next = 0x100;
+      function handle() { return (next++).toString(16).toUpperCase(); }
+      function number(v) {
+        if (!Number.isFinite(v)) throw new Error("A drawing coordinate is invalid. Check the dimensions.");
+        return Number(v.toPrecision(15)).toString();
+      }
+      function emit(out, ...pairs) {
+        for (let i=0; i<pairs.length; i+=2) {
+          const value = pairs[i+1];
+          out.push(String(pairs[i]).padStart(3), typeof value==="number" ? number(value) : value);
+        }
+      }
+      function entity(out, owner, type, layer, subclass, ...data) {
+        emit(out, 0,type, 5,handle(), 330,owner, 100,"AcDbEntity", 8,layer, 100,subclass, ...data);
+      }
+      function line(out, owner, g) {
+        if (g.x1===g.x2 && g.y1===g.y2) return;
+        entity(out, owner,"LINE",g.layer,"AcDbLine",
+          10,g.x1,20,g.y1,30,0, 11,g.x2,21,g.y2,31,0);
+      }
+      function polyline(points, closed, layer) {
+        const pts = points.filter(([x,y],i) => !i || x!==points[i-1][0] || y!==points[i-1][1]);
+        if (pts.length < 2) return;
+        entity(entities,model,"LWPOLYLINE",layer,"AcDbPolyline",90,pts.length,70,closed?1:0);
+        for (const [x,y] of pts) emit(entities,10,x,20,y);
+      }
+
+      let xmin=Infinity, ymin=Infinity, xmax=-Infinity, ymax=-Infinity;
+      function include(x,y) {
+        xmin=Math.min(xmin,x); ymin=Math.min(ymin,y);
+        xmax=Math.max(xmax,x); ymax=Math.max(ymax,y);
+      }
+      for (const item of allItems) {
+        for (const point of itemBounds(item)) include(...point);
+        if (item.dimension) {
+          if (!dimensions.has(item.dimension)) dimensions.set(item.dimension, []);
+          dimensions.get(item.dimension).push(item);
+        } else if (item.path) {
+          if (writtenPaths.has(item.path)) continue;
+          writtenPaths.add(item.path);
+          polyline(item.path.points,item.path.closed,item.layer);
+        } else if (item.layer==="DETAIL_LINES" && item.type==="LINE") {
+          polyline([[item.x1,item.y1],[item.x2,item.y2]],false,item.layer);
+        } else if (item.type==="LINE") {
+          if(item.axisScale) {
+            emit(entities,0,"LINE",5,handle(),330,model,100,"AcDbEntity",8,"!_CENTER_2",
+              48,item.axisScale,100,"AcDbLine",10,item.x1,20,item.y1,30,0,11,item.x2,21,item.y2,31,0);
+          } else line(entities,model,item);
+        } else if (item.caption) {
+          const caption=item.font==="Arial"?"{\\L"+item.text+"}":"({\\L"+item.text.slice(1,-1)+"})";
+          entity(entities,model,"MTEXT","! TEXT","AcDbMText",
+            10,item.x,20,item.y,30,0,40,item.height,71,5,1,caption,7,item.font);
+        } else if (item.type==="TEXT") {
+          entity(entities,model,"TEXT","! DATA TEXT","AcDbText",
+            10,item.x,20,item.y,30,0,40,item.height,1,item.text,7,"Standard",100,"AcDbText");
         }
       }
 
-      const header = [
-        "0", "SECTION",
-        "2", "TABLES",
-        "0", "TABLE",
-        "2", "LAYER",
-        "70", "5",
-        "0", "LAYER", "2", "GIRDER_OUTLINE", "70", "0", "62", "7", "6", "CONTINUOUS",
-        "0", "LAYER", "2", "CENTRELINE", "70", "0", "62", "3", "6", "CONTINUOUS",
-        "0", "LAYER", "2", "DIMENSIONS", "70", "0", "62", "2", "6", "CONTINUOUS",
-        "0", "LAYER", "2", "ANNOTATIONS", "70", "0", "62", "4", "6", "CONTINUOUS",
-        "0", "LAYER", "2", "DETAIL_LINES", "70", "0", "62", "8", "6", "CONTINUOUS",
-        "0", "ENDTAB",
-        "0", "ENDSEC",
-        "0", "SECTION",
-        "2", "ENTITIES"
-      ].join("\n");
+      // Use native dimension style overrides for the DWG's compact dot ends.
+      const dotRecord="3E";
+      let count=0;
+      for (const [dim,graphics] of dimensions) {
+        const {a,b,base,angle,label,tx,ty,format:f}=dim;
+        const name="*D"+(++count), owner=handle();
+        emit(records,0,"BLOCK_RECORD",5,owner,330,blockTable,
+          100,"AcDbSymbolTableRecord",100,"AcDbBlockTableRecord",2,name,340,"0");
+        entity(blocks,owner,"BLOCK","0","AcDbBlockBegin",
+          2,name,70,1,10,0,20,0,30,0,3,name,1,"");
+        function part(type,subclass,color,...tags) {
+          emit(blocks,0,type,5,handle(),330,owner,100,"AcDbEntity",8,f.layer,
+               ...(color?[62,color]:[]),100,subclass,...tags);
+        }
+        for (const g of graphics) {
+          if (g.type==="LINE") {
+            part("LINE","AcDbLine",g.ext?4:0,10,g.x1,20,g.y1,30,0,11,g.x2,21,g.y2,31,0);
+          } else if(g.type==="ARROW") {
+            const [u,v,t]=g.points;
+            part("SOLID","AcDbTrace",0,10,u[0],20,u[1],30,0,11,v[0],21,v[1],31,0,
+              12,t[0],22,t[1],32,0,13,t[0],23,t[1],33,0);
+          } else if (g.type==="DOT") {
+            part("INSERT","AcDbBlockReference",0,2,"_Dot",10,g.tip[0],20,g.tip[1],30,0,
+              41,f.scale,42,f.scale,43,f.scale,50,g.rotation);
+          }
+        }
+        part("MTEXT","AcDbMText",61,10,tx,20,ty,30,0,40,f.h,71,5,1,label,7,"Standard",
+             11,angle?0:1,21,angle?1:0,31,0);
+        for (const [x,y] of [base,a,b]) {
+          entity(blocks,owner,"POINT","Defpoints","AcDbPoint",10,x,20,y,30,0);
+        }
+        entity(blocks,owner,"ENDBLK","0","AcDbBlockEnd");
+        // The dimension stays editable. Bit 128 preserves moved text on short spans.
+        entity(entities,model,"DIMENSION",f.layer,"AcDbDimension",2,name,3,f.style,
+          10,base[0],20,base[1],30,0,11,tx,21,ty,31,0,70,dim.moved?160:32,71,5,1,dim.template,
+          100,"AcDbAlignedDimension",13,a[0],23,a[1],33,0,14,b[0],24,b[1],34,0,
+          50,angle,100,"AcDbRotatedDimension");
+        if(dim.dot) {
+          emit(entities,1001,"ACAD",1000,"DSTYLE",1002,"{",
+            1070,41,1040,1,1070,173,1070,1,1070,343,1005,dotRecord,1070,344,1005,dotRecord,1002,"}");
+        }
+      }
 
-      const footer = ["0", "ENDSEC", "0", "EOF"].join("\n");
-      return `${header}\n${entityLines.join("\n")}\n${footer}`;
+      function guid() {
+        const bytes=crypto.getRandomValues(new Uint8Array(16));
+        bytes[6]=(bytes[6]&15)|64; bytes[8]=(bytes[8]&63)|128;
+        return "{"+Array.from(bytes,(b,i)=>
+          ([4,6,8,10].includes(i)?"-":"")+b.toString(16).padStart(2,"0")).join("").toUpperCase()+"}";
+      }
+      const fields = {
+        ACTIVE:current.style, SCALE:current.scale, EXT:current.ext,
+        MINX:xmin,MINY:ymin,MAXX:xmax,MAXY:ymax,CX:(xmax+xmin)/2,CY:(ymax+ymin)/2,
+        VIEW:1.15*Math.max(ymax-ymin,(xmax-xmin)/1.34),
+        COUNT:3+count, SEED:handle(), FINGERPRINTGUID:guid(), VERSIONGUID:guid(),
+        RECORDS:records.join("\n"), BLOCKS:blocks.join("\n"), ENTITIES:entities.join("\n")
+      };
+      return dxfTemplate.replace(/@([A-Z]+)@/g,(_,key) => {
+        const value=fields[key];
+        if (value===undefined) throw new Error("Missing DXF field "+key);
+        return typeof value==="number" ? number(value) : value;
+      }).replace(/\n/g,"\r\n");
     }
 
     function handleLocalDxf() {
       const p = getPayload();
       if (validatePayload(p).length > 0) return;
 
-      const dxf = generateDxfString(p);
+      let dxf;
+      try {
+        dxf = generateDxfString(p);
+      } catch (e) {
+        setStatus("error","DXF export failed",e.message);
+        return;
+      }
       lastDxfContent = dxf;
-      lastDxfFilename = "I_Girder_Unified.dxf";
+      lastDxfFilename = "I_Girder_SKANT.dxf";
       downloadFile(dxf, lastDxfFilename);
 
       setStatus(
         "success",
         "Local DXF Generated",
-        "Downloaded I_Girder_Unified.dxf with 5 AutoCAD layers at 1:1 mm scale.",
+        "Downloaded I_Girder_SKANT.dxf with editable dimensions and polylines at 1:1 mm scale.",
         true
       );
     }
@@ -1413,7 +1093,10 @@
       }
     }
 
-    window.addEventListener("DOMContentLoaded", init);
+    excel.onclick=()=>bridge.showModal()
+new MutationObserver(()=>feedback.textContent=statusTitle.textContent+' '+statusMessage.textContent).observe(statusMessage,{childList:true})
+document.querySelector('aside').addEventListener('input',()=>document.querySelectorAll('.preset-btn').forEach(b=>b.className='preset-btn'))
+window.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
