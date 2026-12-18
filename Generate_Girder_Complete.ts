@@ -381,7 +381,14 @@ function drawSideElevation(
     addLine(entities, x3, yC, x4, yD, "DETAIL_LINES");
   }
 
-  // Repeated ribs in left & right transitions
+  // Close each taper at both ends. RC counts only the interior ribs.
+  if (TH > 0 || BH > 0) {
+    addLine(entities, x1, yD, x1, yA, "DETAIL_LINES");
+    addLine(entities, x2, yC, x2, yB, "DETAIL_LINES");
+    addLine(entities, x3, yC, x3, yB, "DETAIL_LINES");
+    addLine(entities, x4, yD, x4, yA, "DETAIL_LINES");
+  }
+
   if (RC > 0) {
     for (let i = 1; i <= RC; i++) {
       const t = i / (RC + 1);

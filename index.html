@@ -398,6 +398,14 @@
           addLine(elevationItems, x3, yC, x4, yD, "DETAIL_LINES");
         }
 
+        // Close each taper at both ends. RC counts only the interior ribs.
+        if (TH > 0 || BH > 0) {
+          addLine(elevationItems, x1, yD, x1, yA, "DETAIL_LINES");
+          addLine(elevationItems, x2, yC, x2, yB, "DETAIL_LINES");
+          addLine(elevationItems, x3, yC, x3, yB, "DETAIL_LINES");
+          addLine(elevationItems, x4, yD, x4, yA, "DETAIL_LINES");
+        }
+
         if (RC > 0) {
           for (let i = 1; i <= RC; i++) {
             const t = i / (RC + 1);
