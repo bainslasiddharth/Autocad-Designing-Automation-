@@ -365,17 +365,21 @@ function drawSideElevation(
   addLine(entities, 0, y0, 0, yTop, "GIRDER_OUTLINE");
   addLine(entities, L, y0, L, yTop, "GIRDER_OUTLINE");
 
-  // Horizontal level divisions
+  // The flange edges run end to end. Each web edge runs only between the two tapers.
   addLine(entities, 0, yA, L, yA, "DETAIL_LINES");
-  addLine(entities, 0, yB, L, yB, "DETAIL_LINES");
-  addLine(entities, 0, yC, L, yC, "DETAIL_LINES");
   addLine(entities, 0, yD, L, yD, "DETAIL_LINES");
 
-  // Transition boundaries (left & right)
-  addLine(entities, x1, yA, x2, yB, "DETAIL_LINES");
-  addLine(entities, x1, yD, x2, yC, "DETAIL_LINES");
-  addLine(entities, x3, yB, x4, yA, "DETAIL_LINES");
-  addLine(entities, x3, yC, x4, yD, "DETAIL_LINES");
+  // With a zero-depth haunch the flange already covers the entire edge.
+  if (TH > 0) {
+    addLine(entities, x1, yA, x2, yB, "DETAIL_LINES");
+    addLine(entities, x2, yB, x3, yB, "DETAIL_LINES");
+    addLine(entities, x3, yB, x4, yA, "DETAIL_LINES");
+  }
+  if (BH > 0) {
+    addLine(entities, x1, yD, x2, yC, "DETAIL_LINES");
+    addLine(entities, x2, yC, x3, yC, "DETAIL_LINES");
+    addLine(entities, x3, yC, x4, yD, "DETAIL_LINES");
+  }
 
   // Repeated ribs in left & right transitions
   if (RC > 0) {

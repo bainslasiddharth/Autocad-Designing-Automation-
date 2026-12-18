@@ -382,15 +382,21 @@
 
         addPath(elevationItems, [[0,y0],[L,y0],[L,yTop],[0,yTop]], "GIRDER_OUTLINE", true);
 
+        // The flange edges run end to end. Each web edge runs only between the two tapers.
         addLine(elevationItems, 0, yA, L, yA, "DETAIL_LINES");
-        addLine(elevationItems, 0, yB, L, yB, "DETAIL_LINES");
-        addLine(elevationItems, 0, yC, L, yC, "DETAIL_LINES");
         addLine(elevationItems, 0, yD, L, yD, "DETAIL_LINES");
 
-        addLine(elevationItems, x1, yA, x2, yB, "DETAIL_LINES");
-        addLine(elevationItems, x1, yD, x2, yC, "DETAIL_LINES");
-        addLine(elevationItems, x3, yB, x4, yA, "DETAIL_LINES");
-        addLine(elevationItems, x3, yC, x4, yD, "DETAIL_LINES");
+        // With a zero-depth haunch the flange already covers the entire edge.
+        if (TH > 0) {
+          addLine(elevationItems, x1, yA, x2, yB, "DETAIL_LINES");
+          addLine(elevationItems, x2, yB, x3, yB, "DETAIL_LINES");
+          addLine(elevationItems, x3, yB, x4, yA, "DETAIL_LINES");
+        }
+        if (BH > 0) {
+          addLine(elevationItems, x1, yD, x2, yC, "DETAIL_LINES");
+          addLine(elevationItems, x2, yC, x3, yC, "DETAIL_LINES");
+          addLine(elevationItems, x3, yC, x4, yD, "DETAIL_LINES");
+        }
 
         if (RC > 0) {
           for (let i = 1; i <= RC; i++) {
