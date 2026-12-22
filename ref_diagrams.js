@@ -59,6 +59,24 @@
         d: { name: 'Outer & stiffener flat depth', unit: 'mm' }
       }
     },
+    'standard-panel': {
+      title: 'Standard Shuttering Panel Reference',
+      subtitle: '4-view production panel blocks (Side, Elevation, Top & Bottom)',
+      params: {
+        LP: { name: 'Standard panel length', unit: 'mm' },
+        P: { name: 'Vertical rib bay spacing c/c', unit: 'mm' },
+        t: { name: 'Skin plate / face sheet thickness', unit: 'mm' },
+        d: { name: 'Frame & stiffener flat depth', unit: 'mm' },
+        BT: { name: 'Top flange width (sets TP)', unit: 'mm' },
+        WT: { name: 'Web width (sets TP/BP)', unit: 'mm' },
+        BB: { name: 'Bottom flange width (sets BP)', unit: 'mm' },
+        TT: { name: 'Top flange vertical height', unit: 'mm' },
+        TH: { name: 'Top haunch depth', unit: 'mm' },
+        VW: { name: 'Web vertical height', unit: 'mm' },
+        BH: { name: 'Bottom haunch depth', unit: 'mm' },
+        TB: { name: 'Bottom flange vertical height', unit: 'mm' }
+      }
+    },
     't-girder': {
       title: 'T-Girder Reference',
       subtitle: 'Flange, web, haunch, soffit slope & end block geometry',
@@ -545,10 +563,64 @@
     </svg>`;
   }
 
+  function buildStandardPanelRefSvg(values, showValues, active) {
+    const o = { values, showValues, active };
+    const sx = 46, ex = 152, ew = 138;
+    const yT = 148, yB = 346;
+    const sidePts = `${sx + 28},${yT} ${sx + 42},${yT} ${sx + 42},${yT + 26} ${sx + 16},${yT + 44} ${sx + 16},${yB - 76} ${sx + 42},${yB - 56} ${sx + 42},${yB} ${sx + 28},${yB} ${sx + 28},${yB - 48} ${sx},${yB - 70} ${sx},${yT + 38} ${sx + 28},${yT + 20}`;
+    const ribs = [1, 2, 3, 4].map(i => `<line x1="${ex + (ew * i) / 5}" y1="${yT}" x2="${ex + (ew * i) / 5}" y2="${yB}" stroke="#16a34a" stroke-width="1"/>`).join('');
+    const hLines = [yT + 14, yT + 42, yT + 88, yT + 132, yB - 74, yB - 54].map(y => `<line x1="${ex}" y1="${y}" x2="${ex + ew}" y2="${y}" stroke="#16a34a" stroke-width="1"/>`).join('');
+    const viewSlots = (vy) => [0.5, 1.5, 2.5, 3.5, 4.5].map(k => `<circle cx="${ex + (ew * k) / 5}" cy="${vy}" r="2.2" fill="#ffffff" stroke="#ea580c" stroke-width="1"/>`).join('');
+
+    return `<svg viewBox="0 0 380 482" width="100%" class="ref-svg" role="img" aria-label="Standard Shuttering Panel Reference">
+      ${defsMarkup()}
+      <rect width="380" height="482" fill="#f8fafc"/>
+      <rect width="380" height="482" fill="url(#refGrid)"/>
+      ${sectionHeader('SIDE VIEW', 16, 26)}
+      ${sectionHeader('TOP VIEW', 16, ex)}
+      <!-- Top view -->
+      <rect x="${ex}" y="44" width="${ew}" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="${ex}" y="78" width="${ew}" height="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.1"/>
+      ${[1, 2, 3, 4].map(i => `<line x1="${ex + (ew * i) / 5}" y1="44" x2="${ex + (ew * i) / 5}" y2="78" stroke="#475569" stroke-width="0.9"/>`).join('')}
+      ${viewSlots(85)}
+      ${dimV('d', ex - 16, 78, 92, ex, ex, o)}
+      ${dimH('LP', ex, ex + ew, 28, 44, 44, o)}
+
+      <!-- Side view -->
+      <polygon points="${sidePts}" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+      ${callout('t', sx + 28, yT + 4, sx + 14, yT - 18, o)}
+      ${dimV('TT', 18, yT, yT + 26, sx + 28, sx + 42, { ...o, py: yT + 12 })}
+      ${dimV('TH', 18, yT + 26, yT + 44, sx + 42, sx, { ...o, py: yT + 38 })}
+      ${dimV('VW', 18, yT + 44, yB - 76, sx, sx, o)}
+      ${dimV('BH', 18, yB - 76, yB - 56, sx, sx + 42, { ...o, py: yB - 66 })}
+      ${dimV('TB', 18, yB - 56, yB, sx + 42, sx + 42, o)}
+
+      <!-- Elevation -->
+      <text x="${ex}" y="112" class="ref-sec-title">ELEVATION</text>
+      <rect x="${ex}" y="${yT}" width="${ew}" height="${yB - yT}" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+      ${ribs}${hLines}
+      <rect x="${ex + ew / 2 - 9}" y="${yT + 86}" width="18" height="28" fill="#fdf4ff" stroke="#c026d3" stroke-width="1.2"/>
+      <circle cx="${ex + ew / 2}" cy="${yT + 100}" r="2.6" fill="#ffffff" stroke="#c026d3" stroke-width="1.2"/>
+      <text x="${ex + ew + 6}" y="${yT + 96}" font-size="8.5" fill="#c026d3" font-family="monospace">PL-100x100x6</text>
+      <text x="${ex + ew + 6}" y="${yT + 108}" font-size="8.5" fill="#c026d3" font-family="monospace">Hole Ø18</text>
+      ${dimH('P', ex, ex + ew / 5, yT - 16, yT, yT, { ...o, px: ex + 14, py: yT - 18 })}
+      ${dimH('LP', ex, ex + ew, yB + 18, yB, yB, o)}
+
+      <!-- Bottom view -->
+      <rect x="${ex}" y="388" width="${ew}" height="48" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="${ex}" y="388" width="${ew}" height="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.1"/>
+      ${[1, 2, 3, 4].map(i => `<line x1="${ex + (ew * i) / 5}" y1="402" x2="${ex + (ew * i) / 5}" y2="436" stroke="#475569" stroke-width="0.9"/>`).join('')}
+      ${viewSlots(395)}
+      <text x="${ex}" y="458" class="ref-sec-title">BOTTOM VIEW</text>
+      <text x="366" y="458" text-anchor="end" font-size="8.5" fill="#ea580c" font-family="monospace">SLOT-18X28 (TYP.)</text>
+    </svg>`;
+  }
+
   function renderReferenceSvg(key, values, opts) {
     const showValues = Boolean(opts && opts.showValues);
     const active = (opts && opts.activeParam) || null;
     if (key === 'side-shutter') return buildSideShutterSvg(values, showValues, active);
+    if (key === 'standard-panel') return buildStandardPanelRefSvg(values, showValues, active);
     if (key === 't-girder') return buildTGirderSvg(values, showValues, active);
     if (key === 'pier-cap') return buildPierCapSvg(values, showValues, active);
     if (key === 'crash-barrier') return buildCrashBarrierSvg(values, showValues, active);

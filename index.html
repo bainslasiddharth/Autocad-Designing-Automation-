@@ -3,8 +3,9 @@
 @media(max-width:850px){main{display:flex;flex-direction:column;margin:10px auto}aside{width:100%}article{order:-1}.stage{height:52vh;min-height:370px}.ready{display:none}header{flex-wrap:wrap;height:auto;padding:10px;gap:6px}header button{padding:8px;font-size:12px}h1{font-size:17px}nav button{font-size:11px;padding:0 4px}nav button svg{display:none}footer{margin-top:8px;padding:12px 0;font-size:11px}footer div{padding-left:7px}.hud{font-size:9px;top:12px}.zoom{bottom:6px!important}}
 .hint{top:21px;right:20px;bottom:auto;left:auto;transform:none}@media(max-width:1250px){.hint{display:none}}
 #dimSettings select{background:white;border:1px solid #d5dce4;border-radius:6px;font:13px Arial;color:#243242;padding:7px;margin-left:auto;width:123px}
-#btnSideShutterRef{width:100%;margin-top:6px;background:#f8fafc;color:#334155;border-color:#cbd5e1;font-size:12px;padding:8px}
-#btnSideShutterBlocksDxf{width:100%;margin-top:8px;background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+#btnSideShutterRef,#btnStdPanelRef{width:100%;margin-top:6px;background:#f8fafc;color:#334155;border-color:#cbd5e1;font-size:12px;padding:8px}
+#btnSideShutterBlocksDxf,#btnStdPanelDxf{width:100%;margin-top:8px;background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+#btnStdPanelDxf{background:#fff3eb;color:#c64511;border-color:#f57843}
 #btnHeaderSideShutterDxf{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
 .refTag{font:12px/1.6 monospace;color:#536579;margin:0 0 6px}
 #dimensionInfo{font-size:11px;color:#a73c0b;background:#fff2ea;border-radius:4px;padding:3px 5px}
@@ -102,10 +103,12 @@ aside label.ref-hot code{background:#ea580c;border-color:#ea580c;color:#ffffff}
 #btnRefDrawing{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
 #btnRefDrawing[aria-pressed=true]{background:#1d4ed8;color:#ffffff;border-color:#1d4ed8}
 main.has-ref{grid-template-columns:325px 365px minmax(420px,1fr);gap:14px}
+main.has-ref #girderNav{padding:0 8px}
+main.has-ref #girderNav button{white-space:nowrap;padding:0 7px;font-size:12px}
 header button{white-space:nowrap;flex-shrink:0}
 @media(max-width:1540px){.ready{display:none}}
-@media(max-width:1420px){header{gap:8px}header h1{font-size:19px}.drawingSelect{margin-left:4px}.drawingSelect a{padding:8px 10px;font-size:12.5px}header button{padding:8px 11px;font-size:12.5px}main.has-ref nav{padding:0 8px}main.has-ref nav button{padding:0 8px;font-size:12px}}
-@media(max-width:1320px){.drawingSelect a svg{display:none}.drawingSelect a{padding:7px 9px}header button{padding:7px 9px;font-size:12px}main.has-ref{grid-template-columns:305px 345px minmax(360px,1fr)}}
+@media(max-width:1420px){header{gap:8px}header h1{font-size:19px}.drawingSelect{margin-left:4px}.drawingSelect a{padding:8px 10px;font-size:12.5px}header button{padding:8px 11px;font-size:12.5px}main.has-ref nav{padding:0 8px}main.has-ref nav button{padding:0 6px;font-size:11.5px}}
+@media(max-width:1320px){.drawingSelect a svg{display:none}.drawingSelect a{padding:7px 9px}header button{padding:7px 9px;font-size:12px}main.has-ref{grid-template-columns:305px 345px minmax(360px,1fr)}main.has-ref nav{padding:0 6px}main.has-ref nav button{padding:0 5px;font-size:11px}}
 #refPanel{background:white;border:1px solid #dae0e6;border-radius:13px;box-shadow:0 2px 4px #192b4206;overflow:hidden;align-self:start;display:flex;flex-direction:column}
 .ref-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #e2e7ec;background:#f8fafc}
 .ref-title-wrap{min-width:0;flex:1}
@@ -143,10 +146,14 @@ header button{white-space:nowrap;flex-shrink:0}
 <button hidden id="pcDxf" aria-label="Download DXF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M4 15V21H20V15"/></svg><span><span class=wideLabel>Download </span>DXF</span></button>
 <button hidden id="pcDwg" aria-label="Download DWG"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3V15M7 10L12 15L17 10M4 15V21H20V15"/></svg><span><span class=wideLabel>Download </span>DWG</span></button>
 </header><main><aside id="girderForm"><h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7H8M12 7H21M3 17H14M18 17H21M8 4H12V10H8ZM14 14H18V20H14Z"/></svg>Parameters<button title="Reset to default" onclick="restoreFormat();applyPreset('default')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4V10H10M4 10A8 8 0 1 1 5 17"/></svg></button></h2><div class=presets><button class="preset-btn bg-blue-600" data-preset="default">Default<small>19.3 m</small></button><button class="preset-btn " data-preset="long">Long span<small>30 m</small></button><button class="preset-btn " data-preset="compact">Compact<small>14 m</small></button></div><div class=hidden id=validationAlert><ul id=validationList></ul></div><details open><summary>Cross-section<small>mm</small></summary><label>Top flange width <code>BT</code><input class=param-input type=number id="BT" step="any" value="1000" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom flange width <code>BB</code><input class=param-input type=number id="BB" step="any" value="800" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Web width <code>WT</code><input class=param-input type=number id="WT" step="any" value="275" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Top flange thickness <code>TT</code><input class=param-input type=number id="TT" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Top haunch depth <code>TH</code><input class=param-input type=number id="TH" step="any" value="100" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Web height <code>VW</code><input class=param-input type=number id="VW" step="any" value="600" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom haunch depth <code>BH</code><input class=param-input type=number id="BH" step="any" value="150" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Bottom flange thickness <code>TB</code><input class=param-input type=number id="TB" step="any" value="200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details ><summary>Plan & elevation</summary><label>Overall length <code>L</code><input class=param-input type=number id="L" step="any" value="19300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>End outside width <code>EW</code><input class=param-input type=number id="EW" step="any" value="850" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Internal width <code>CW</code><input class=param-input type=number id="CW" step="any" value="300" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>End straight length <code>EL</code><input class=param-input type=number id="EL" step="any" value="1200" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Transition length <code>TL</code><input class=param-input type=number id="TL" step="any" value="1650" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Ribs per transition <code>RC</code><input class=param-input type=number id="RC" step="1" min="0" max="100" value="10" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details id=dimSettings><summary>Dimension styles <small id=dimensionInfo></small></summary><div class=refTag>AM_ISA_SKANT · 2 mm plotted text</div><label>Cross-section<select id="sectionScale"><option value="10" >1:10 · 10A</option><option value="30" selected>1:30 · 30A</option><option value="50" >1:50 · 50A</option><option value="60" >1:60 · 60A</option><option value="80" >1:80 · 80A</option><option value="90" >1:90 · 90A</option></select></label><label>Plan &amp; elevation<select id="spanScale"><option value="10" >1:10 · 10A</option><option value="30" >1:30 · 30A</option><option value="50" >1:50 · 50A</option><option value="60" >1:60 · 60A</option><option value="80" >1:80 · 80A</option><option value="90" selected>1:90 · 90A</option></select></label><label>Dimension ends<select id=dimEnds><option value=auto>Automatic</option><option value=arrow>Filled arrows</option><option value=dot>Dots</option></select></label><button id=refReset type=button>Restore DWG settings</button></details><details ><summary>Material & annotations</summary><label>Density (kg/m³) <code>ρ</code><input class=param-input type=number id="concreteDensity" step="any" value="2500" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Note height (mm) <code>TXT</code><input class=param-input type=number id="TXT" step="any" value="30" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Dimension offset (mm) <code>OFF</code><input class=param-input type=number id="OFF" step="any" value="250" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label><label>Note scale <code>S</code><input class=param-input type=number id="S" step="any" value="1" class="param-input w-full px-2.5 py-1.5 text-xs font-mono bg-slate-950 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-blue-500"></label></details><details><summary>Drawing output</summary><label>Cross-section<input type=checkbox id=includeSection checked></label><label>Plan & elevation<input type=checkbox id=includePlanAndElevation checked></label></details>
-<details id="sideShutterSettings"><summary>Side shutter blocks <small id="ssSummary">4mm · 65mm</small></summary>
+<details id="sideShutterSettings"><summary>Panel &amp; shutter blocks <small id="ssSummary">1250mm · 4mm/65mm</small></summary>
+<label>Panel len (mm) <code>LP</code><input type="number" id="shPanelLen" step="50" min="400" value="1250"></label>
+<label>Rib spacing (mm) <code>P</code><input type="number" id="shRibPitch" step="10" min="100" value="250"></label>
 <label>Sheet thk. (mm) <code>t</code><input type="number" id="shSheet" step="0.5" min="1" value="4"></label>
 <label>Flat depth (mm) <code>d</code><input type="number" id="shStiffDepth" step="1" min="20" value="65"></label>
-<button type="button" id="btnSideShutterRef">Load 1800mm ref girder (900/275/650)</button>
+<button type="button" id="btnStdPanelRef">Load 1300mm panel ref (750/300/750)</button>
+<button type="button" id="btnStdPanelDxf">Download Standard Panel DXF</button>
+<button type="button" id="btnSideShutterRef">Load 1800mm side ref (900/275/650)</button>
 <button type="button" id="btnSideShutterBlocksDxf">Download Side Shutter Blocks DXF</button>
 </details>
 </aside><aside id="cbForm" hidden>
@@ -225,7 +232,7 @@ header button{white-space:nowrap;flex-shrink:0}
 </div>
 <div id="refSvgHost" class="ref-body"></div>
 <div id="refInspector" class="ref-insp">Hover or click any annotation badge or parameter input to highlight it.</div>
-</aside><article><section><nav id="girderNav"><button class="view-tab bg-blue-600" data-view=section>Cross-section</button><button class="view-tab " data-view=plan>Plan</button><button class="view-tab " data-view=elevation>Elevation</button><button class="view-tab " data-view=all>All views</button><button class="view-tab " data-view=side-shutter>Side Shutter Blocks</button><div class=push></div><button popovertarget=layers><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg>Layers</button><div popover id=layers><label>Girder outline<input type=checkbox class=layer-toggle data-layer=GIRDER_OUTLINE checked></label><label>Centreline<input type=checkbox class=layer-toggle data-layer=CENTRELINE checked></label><label>Dimensions<input type=checkbox class=layer-toggle data-layer=DIMENSIONS checked></label><label>Annotations<input type=checkbox class=layer-toggle data-layer=ANNOTATIONS checked></label><label>Detail lines<input type=checkbox class=layer-toggle data-layer=DETAIL_LINES checked></label><label>Side shutter blocks<input type=checkbox class=layer-toggle data-layer=SHUTTERING checked></label></div></nav>
+</aside><article><section><nav id="girderNav"><button class="view-tab bg-blue-600" data-view=section>Cross-section</button><button class="view-tab " data-view=plan>Plan</button><button class="view-tab " data-view=elevation>Elevation</button><button class="view-tab " data-view=all>All views</button><button class="view-tab " data-view=side-shutter>Side Shutter</button><button class="view-tab " data-view=standard-panel>Standard Panel</button><div class=push></div><button popovertarget=layers><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg>Layers</button><div popover id=layers><label>Girder outline<input type=checkbox class=layer-toggle data-layer=GIRDER_OUTLINE checked></label><label>Centreline<input type=checkbox class=layer-toggle data-layer=CENTRELINE checked></label><label>Dimensions<input type=checkbox class=layer-toggle data-layer=DIMENSIONS checked></label><label>Annotations<input type=checkbox class=layer-toggle data-layer=ANNOTATIONS checked></label><label>Detail lines<input type=checkbox class=layer-toggle data-layer=DETAIL_LINES checked></label><label>Side shutter blocks<input type=checkbox class=layer-toggle data-layer=SHUTTERING checked></label></div></nav>
 <nav id="cbNav" hidden aria-label="Barrier preview">
 <button data-cb="both" aria-pressed="true">Both views</button>
 <button data-cb="side" aria-pressed="false">Side view</button>
@@ -238,7 +245,7 @@ header button{white-space:nowrap;flex-shrink:0}
 <label>Slope intersections<input type=checkbox value="corners"></label></div>
 </nav><nav hidden id="tgNav" aria-label="T-girder views"><button data-tg="all" title="All views">All views</button><button data-tg="plan" title="Plan">Plan</button><button data-tg="elev" title="Elevation">Elevation</button><button data-tg="A" title="Section A-A">A-A</button><button data-tg="B" title="Section B-B">B-B</button><button data-tg="C" title="Section C-C">C-C</button><div class="push"></div><button aria-label="Layers" popovertarget="tgLayers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg><span>Layers</span></button><div popover id="tgLayers"><label>Outlines<input type="checkbox" value="OUTLINE" checked></label><label>Detail lines<input type="checkbox" value="DETAIL" checked></label><label>Dimensions<input type="checkbox" value="DIM" checked></label><label>Centrelines<input type="checkbox" value="AXIS" checked></label><label>Annotations<input type="checkbox" value="NOTES" checked></label></div></nav><nav hidden id="jbNav" aria-label="Jersey barrier views"><button data-jb="all">All views</button><button data-jb="elevation">Elevation</button><button data-jb="profile">End profile</button><button data-jb="iso">Isometric</button><div class=push></div><button aria-label="Layers" popovertarget="jbLayers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg><span>Layers</span></button><div popover id="jbLayers"><label>Outlines<input type=checkbox checked value="outline"></label><label>Detail edges<input type=checkbox checked value="edges"></label><label>Profile guides<input type=checkbox checked value="guides"></label><label>Dimensions<input type=checkbox checked value="dims"></label><label>View titles<input type=checkbox checked value="titles"></label></div></nav>
 <nav hidden id="pcNav" aria-label="Pier cap views"><button data-pc="all">All views</button><button data-pc="plan">Plan</button><button data-pc="elev">Elevation</button><button data-pc="side">Side view</button><div class=push></div><button aria-label="Layers" popovertarget="pcLayers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg><span>Layers</span></button><div popover id="pcLayers"><label>Outlines<input type=checkbox checked value="outline"></label><label>Detail lines<input type=checkbox checked value="detail"></label><label>Hidden rings<input type=checkbox checked value="hidden"></label><label>Dimensions<input type=checkbox checked value="dims"></label><label>View titles<input type=checkbox checked value="titles"></label></div></nav><div class=stage><div id=viewportContainer><svg id=cadSvg><g id=cadRoot></g></svg></div><span class=hud>mm　/　<span id=hudScale></span></span><div class=zoom><button id=btnZoomOut title="Zoom out">−</button><span id=hudZoom></span><button id=btnZoomIn title="Zoom in">+</button><button id=btnResetZoom title="Fit drawing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div><div class=axis>Y<br>↑<br>└──→ X</div><span class=hint>Scroll to zoom　·　Drag to pan</span></div></section><footer id="girderStats"><div>Total height<strong id=kpiH></strong></div><div>Central length<strong id=kpiCL></strong></div><div>Top projection<strong id=kpiTP></strong></div><div>Bottom projection<strong id=kpiBP></strong></div><div>Section area<strong id=kpiArea></strong></div><div>Self-weight<strong id=kpiWeight></strong></div></footer><div id=statusBox role=status><span id=statusDot></span><b id=statusTitle></b> <span id=statusMessage></span><button class=hidden id=btnDownloadAgain>Re-download</button></div><footer id="cbStats" hidden></footer><div hidden id="cbMsg" role="status"></div><footer id="tgStats" hidden></footer><div id="tgMsg" role="status" hidden></div><footer hidden id="jbStats"></footer><div hidden id="jbMsg" role="status"></div><footer hidden id="pcStats"></footer><div hidden id="pcMsg" role="status"></div></article></main>
-<dialog id=bridge><button style="float:right" onclick="bridge.close()">Close</button><h2>Excel Online</h2><p>Power Automate trigger URL · Saved locally</p><input id=webhookUrl type=url placeholder="https://…"><button id=btnSendExcel><span id=spinnerExcel class=hidden>…</span><span id=iconExcel></span><span id=btnSendExcelText>Send to Excel & download DXF</span></button><button id=btnToggleSchema>Request schema</button><div class=hidden id=schemaPanel><button id=btnCopySchema>Copy schema</button><pre id=schemaCode></pre></div><button id=btnToggleInspector>JSON payload <span id=chevronInspector>⌄</span></button><div class=hidden id=inspectorBody><button id=btnCopyPayload>Copy JSON</button><pre id=payloadPreview></pre></div><div id=feedback></div></dialog><dialog id="refModal" aria-labelledby="refModalTitle"><div class="ref-modal-bar"><h3 id="refModalTitle">Parameter Reference Drawing</h3><button type="button" id="btnRefPng">Save PNG</button><button type="button" onclick="refModal.close()">Close</button></div><img id="refModalImg" alt="Annotated parameter reference drawing"></dialog><script src="ref_diagrams.js"></script><script src="side_shutter_blocks.js"></script><script>
+<dialog id=bridge><button style="float:right" onclick="bridge.close()">Close</button><h2>Excel Online</h2><p>Power Automate trigger URL · Saved locally</p><input id=webhookUrl type=url placeholder="https://…"><button id=btnSendExcel><span id=spinnerExcel class=hidden>…</span><span id=iconExcel></span><span id=btnSendExcelText>Send to Excel & download DXF</span></button><button id=btnToggleSchema>Request schema</button><div class=hidden id=schemaPanel><button id=btnCopySchema>Copy schema</button><pre id=schemaCode></pre></div><button id=btnToggleInspector>JSON payload <span id=chevronInspector>⌄</span></button><div class=hidden id=inspectorBody><button id=btnCopyPayload>Copy JSON</button><pre id=payloadPreview></pre></div><div id=feedback></div></dialog><dialog id="refModal" aria-labelledby="refModalTitle"><div class="ref-modal-bar"><h3 id="refModalTitle">Parameter Reference Drawing</h3><button type="button" id="btnRefPng">Save PNG</button><button type="button" onclick="refModal.close()">Close</button></div><img id="refModalImg" alt="Annotated parameter reference drawing"></dialog><script src="ref_diagrams.js"></script><script src="side_shutter_blocks.js"></script><script src="standard_panel_blocks.js"></script><script>
     // ===========================================================
     // PRESETS & STATE
     // ===========================================================
@@ -283,7 +290,7 @@ header button{white-space:nowrap;flex-shrink:0}
       SHUTTERING: true
     };
 
-    let activeView = "section"; // "all" | "section" | "plan" | "elevation" | "side-shutter"
+    let activeView = "section"; // "all" | "section" | "plan" | "elevation" | "side-shutter" | "standard-panel"
     let baseViewBox = { x: -500, y: -500, w: 1000, h: 1000 };
     let currentViewBox = { x: -500, y: -500, w: 1000, h: 1000 };
     let isPanning = false;
@@ -435,6 +442,23 @@ header button{white-space:nowrap;flex-shrink:0}
       btnLocalDxf.addEventListener("click", handleLocalDxf);
       document.getElementById("btnHeaderSideShutterDxf").addEventListener("click", handleSideShutterBlocksDxf);
       document.getElementById("btnSideShutterBlocksDxf").addEventListener("click", handleSideShutterBlocksDxf);
+      document.getElementById("btnStdPanelDxf").addEventListener("click", handleStandardPanelDxf);
+      document.getElementById("btnStdPanelRef").addEventListener("click", () => {
+        const ref = StandardPanelBlocks.DEFAULT_STANDARD_PANEL_SPEC;
+        Object.entries(ref.girder).forEach(([k, v]) => {
+          const el = document.getElementById(k);
+          if (el) el.value = v;
+        });
+        document.getElementById("EW").value = 750;
+        document.getElementById("CW").value = 400;
+        document.getElementById("shPanelLen").value = ref.panelLength;
+        document.getElementById("shRibPitch").value = ref.ribSpacing;
+        document.getElementById("shSheet").value = ref.sheetThickness;
+        document.getElementById("shStiffDepth").value = ref.flatDepth;
+        document.querySelectorAll(".preset-btn").forEach((b) => { b.className = "preset-btn"; });
+        setActiveView("standard-panel");
+        setStatus("idle", "Standard Panel Ref Loaded", "Loaded 1300mm panel reference (BT=750, WT=300, BB=750, LP=1250).");
+      });
       document.getElementById("btnSideShutterRef").addEventListener("click", () => {
         const ref = SideShutterBlocks.DEFAULT_SIDE_SHUTTER_SPEC.girder;
         Object.entries(ref).forEach(([k, v]) => {
@@ -447,8 +471,8 @@ header button{white-space:nowrap;flex-shrink:0}
         setActiveView("side-shutter");
         setStatus("idle", "Side Shutter Ref Loaded", "Loaded 1800mm side shutter reference (BT=900, WT=275, BB=650).");
       });
-      ["shSheet","shStiffDepth"].forEach(id => {
-        document.getElementById(id).addEventListener("input", () => updateApp(activeView === "side-shutter"));
+      ["shPanelLen","shRibPitch","shSheet","shStiffDepth"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => updateApp(activeView === "side-shutter" || activeView === "standard-panel"));
       });
       btnDownloadAgain.addEventListener("click", () => {
         if (lastDxfContent) downloadFile(lastDxfContent, lastDxfFilename);
@@ -832,9 +856,10 @@ header button{white-space:nowrap;flex-shrink:0}
       payloadPreview.textContent = JSON.stringify(p, null, 2);
       const sec=viewFormat(true), span=viewFormat(false);
       const current=activeView==="section"?sec:span;
+      const shLenVal = parseFloat(document.getElementById("shPanelLen").value) || 1250;
       const shSheetVal = parseFloat(document.getElementById("shSheet").value) || 4;
       const shFlatVal = parseFloat(document.getElementById("shStiffDepth").value) || 65;
-      document.getElementById("ssSummary").textContent = `${fmt(shSheetVal)}mm · ${fmt(shFlatVal)}mm`;
+      document.getElementById("ssSummary").textContent = `${fmt(shLenVal)}mm · ${fmt(shSheetVal)}/${fmt(shFlatVal)}mm`;
       document.getElementById("hudScale").textContent=activeView==="all"?
           [p.includeSection?"Section 1:"+sec.scale:"",p.includePlanAndElevation?"Plan & elevation 1:"+span.scale:""].filter(Boolean).join("   ·   ")
           :current.style+"   /   1:"+current.scale;
@@ -850,6 +875,7 @@ header button{white-space:nowrap;flex-shrink:0}
         });
         cadRoot.innerHTML = `<text x="0" y="0" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="22" text-anchor="middle">Fix parameter errors to render CAD preview</text>`;
         setBaseViewBox(-400, -200, 800, 400, true);
+        window.updateRefDrawing?.();
         return;
       }
 
@@ -884,9 +910,17 @@ header button{white-space:nowrap;flex-shrink:0}
       // Build geometry and choose items for active tab
       if (activeView === "side-shutter") {
         const ssModel = SideShutterBlocks.buildSideShutterModel(getSideShutterSpec(p));
-        renderSideShutterToSvg(ssModel, resetCamera);
+        renderBlockModelToSvg(ssModel, resetCamera);
         document.getElementById("hudScale").textContent =
           `5 material blocks · ${ssModel.inserts.length} INSERTs · ${ssModel.slotCountPerSide} slots/side`;
+        window.updateRefDrawing?.();
+        return;
+      }
+      if (activeView === "standard-panel") {
+        const spModel = StandardPanelBlocks.buildStandardPanelModel(getStandardPanelSpec(p));
+        renderBlockModelToSvg(spModel, resetCamera);
+        document.getElementById("hudScale").textContent =
+          `Standard Panel ${fmt(spModel.LP)}×${fmt(spModel.H)}mm · ${spModel.blocks.size} blocks · ${spModel.inserts.length} INSERTs`;
         window.updateRefDrawing?.();
         return;
       }
@@ -994,7 +1028,17 @@ header button{white-space:nowrap;flex-shrink:0}
       return d;
     }
 
-    function renderSideShutterToSvg(ssModel, resetCamera) {
+    function getStandardPanelSpec(p) {
+      return {
+        girder: { BT: p.BT, BB: p.BB, WT: p.WT, TT: p.TT, TH: p.TH, VW: p.VW, BH: p.BH, TB: p.TB },
+        panelLength: parseFloat(document.getElementById("shPanelLen").value) || 1250,
+        ribSpacing: parseFloat(document.getElementById("shRibPitch").value) || 250,
+        sheetThickness: parseFloat(document.getElementById("shSheet").value) || 4,
+        flatDepth: parseFloat(document.getElementById("shStiffDepth").value) || 65,
+      };
+    }
+
+    function renderBlockModelToSvg(model, resetCamera) {
       const aciPalette = { 1:"#ef4444", 2:"#eab308", 3:"#22c55e", 4:"#00ffff", 5:"#3b82f6", 6:"#e879f9", 7:"#f8fafc", 30:"#ff902f", 61:"#dfff7f" };
       const pt = ([x, y]) => x + "," + (-y);
       let html = "";
@@ -1002,8 +1046,8 @@ header button{white-space:nowrap;flex-shrink:0}
       const track = (x, y) => { minX = Math.min(minX, x); minY = Math.min(minY, -y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, -y); };
 
       if (layerVisibility.SHUTTERING) {
-        for (const ins of ssModel.inserts) {
-          const blk = ssModel.blocks.get(ins.blockName);
+        for (const ins of model.inserts) {
+          const blk = model.blocks.get(ins.blockName);
           if (!blk) continue;
           const cHex = aciPalette[ins.color] || "#ff902f";
           const xs = ins.xscale == null ? 1 : ins.xscale;
@@ -1029,15 +1073,16 @@ header button{white-space:nowrap;flex-shrink:0}
                   track(wx, wy);
                 });
                 const d = e.pts.map((p, i) => (i ? "L" : "M") + pt(p)).join(" ") + (e.closed ? " Z" : "");
-                const fill = e.closed === false ? "none" : cHex + "1e";
-                const sw = e.closed === false ? 1.6 : 2.6;
-                inner += `<path d="${d}" fill="${fill}" stroke="${cHex}" stroke-width="${sw}"/>`;
+                const fill = e.closed === false ? "none" : cHex + "18";
+                const sw = e.closed === false ? 1.5 : 2.5;
+                const dash = e.auxLine ? ' stroke-dasharray="18 8 4 8"' : "";
+                inner += `<path d="${d}" fill="${fill}" stroke="${cHex}" stroke-width="${sw}"${dash}/>`;
               }
             } else if (e.type === "CIRCLE") {
               const wx = ins.x + (e.cx * xs) * cos - (e.cy * ys) * sin;
               const wy = ins.y + (e.cx * xs) * sin + (e.cy * ys) * cos;
               track(wx, wy);
-              inner += `<circle cx="${e.cx}" cy="${-e.cy}" r="${e.r}" fill="${cHex}33" stroke="${cHex}" stroke-width="2"/>`;
+              inner += `<circle cx="${e.cx}" cy="${-e.cy}" r="${e.r}" fill="${cHex}33" stroke="${cHex}" stroke-width="2.2"/>`;
             }
           }
           html += `<g data-block="${escapeXml(ins.blockName)}" data-layer="${escapeXml(ins.layer)}" transform="${xform}">${inner}</g>`;
@@ -1045,15 +1090,15 @@ header button{white-space:nowrap;flex-shrink:0}
       }
       if (layerVisibility.DIMENSIONS) {
         const ink = "#ff7f00", extInk = "#00ffff", txtInk = "#dfff7f";
-        const hTxt = 28, asz = 22, gap = 10, ext = 10;
-        for (const d of ssModel.dimensions) {
+        const hTxt = 26, asz = 22, gap = 10, ext = 10;
+        for (const d of model.dimensions) {
           const { a, b, axis, vertical } = d;
           const u0 = vertical ? a[1] : a[0], u1 = vertical ? b[1] : b[0], span = Math.abs(u1 - u0);
           if (span < 1e-6) continue;
           const lo = Math.min(u0, u1), hi = Math.max(u0, u1), ptA = u0 <= u1 ? a : b, ptB = u0 <= u1 ? b : a;
           const angle = vertical ? 90 : 0, world = (al, cr = 0) => vertical ? [axis - cr, al] : [al, axis + cr];
-          const mid = (lo + hi) / 2 + (d.shiftText || d.textOffsetAlong || 0);
-          const [tx, ty] = world(mid, gap + hTxt / 2);
+          const mid = (lo + hi) / 2 + (d.shiftText || d.shiftAlong || d.textOffsetAlong || 0);
+          const [tx, ty] = world(mid, gap + hTxt / 2 + (d.shiftCross || 0));
           track(tx, ty);
           for (const [p, u] of [[ptA, lo], [ptB, hi]]) {
             const from = vertical ? axis - p[0] : p[1] - axis, sign = Math.sign(from);
@@ -1083,20 +1128,31 @@ header button{white-space:nowrap;flex-shrink:0}
         }
       }
       if (layerVisibility.ANNOTATIONS) {
-        for (const ann of ssModel.annotations) {
-          if (ann.type === "LEADER") {
+        for (const ann of model.annotations) {
+          if (ann.type === "CAPTION") {
+            track(ann.x, ann.y);
+            html += `<text x="${ann.x}" y="${-ann.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="${ann.height * 1.25}" fill="#00ffff" text-decoration="underline">${escapeXml(ann.text)}</text>`;
+          } else if (ann.type === "TEXT") {
+            track(ann.x, ann.y);
+            html += `<text x="${ann.x}" y="${-ann.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="${ann.height * 1.25}" fill="#dfff7f">${escapeXml(ann.text)}</text>`;
+          } else if (ann.type === "LEADER") {
             ann.pts.forEach(([x, y]) => track(x, y));
             html += `<polyline points="${ann.pts.map(pt).join(" ")}" fill="none" stroke="#61dfe8" stroke-width="2.4"/>`;
             const [ax, ay] = ann.pts[0], [bx, by] = ann.pts[1];
             const ang = Math.atan2(by - ay, bx - ax), c = Math.cos(ang), s = Math.sin(ang);
             html += `<polygon points="${ax},${-ay} ${ax + 24 * c - 6 * s},${-(ay + 24 * s + 6 * c)} ${ax + 24 * c + 6 * s},${-(ay + 24 * s - 6 * c)}" fill="#61dfe8"/>`;
             const [lx, ly] = ann.pts[ann.pts.length - 1];
-            const h = ann.height || 30;
-            track(lx + 1150, ly);
-            track(lx, ly - ann.lines.length * h * 1.45);
-            ann.lines.forEach((line, idx) => {
-              const blkColors = ["#f8fafc", "#00ffff", "#ff902f", "#eab308", "#22c55e", "#e879f9"];
-              html += `<text x="${lx + 12}" y="${-(ly - idx * h * 1.45)}" text-anchor="start" dominant-baseline="hanging" font-family="Arial,sans-serif" font-size="${h * 1.1}" fill="${blkColors[idx] || "#61dfe8"}">${escapeXml(line)}</text>`;
+            const h = ann.height || 28;
+            const lines = ann.svgText ? [ann.svgText] : ann.lines;
+            const maxChars = Math.max(...lines.map(l => l.length));
+            track(lx + maxChars * h * 0.65, ly);
+            track(lx, ly - lines.length * h * 1.45);
+            lines.forEach((line, idx) => {
+              const blkColors = model.blocks.size === 5
+                ? ["#f8fafc", "#00ffff", "#ff902f", "#eab308", "#22c55e", "#e879f9"]
+                : ["#61dfe8"];
+              const fill = blkColors[idx] || "#61dfe8";
+              html += `<text x="${lx + 12}" y="${-(ly - idx * h * 1.45)}" text-anchor="start" dominant-baseline="central" font-family="Arial,sans-serif" font-size="${h * 1.08}" fill="${fill}">${escapeXml(line)}</text>`;
             });
           }
         }
@@ -1116,6 +1172,9 @@ header button{white-space:nowrap;flex-shrink:0}
           tab.className = "view-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
         }
       });
+      if (view === "standard-panel" || view === "side-shutter") {
+        document.getElementById("sideShutterSettings").open = true;
+      }
       updateApp(true);
     }
 
@@ -1338,6 +1397,22 @@ header button{white-space:nowrap;flex-shrink:0}
         "success",
         "Side Shutter Material Blocks DXF (R2010)",
         `Downloaded Side_Shutter_Blocks.dxf: ${model.blocks.size} separate material BLOCKs (${model.inserts.length} INSERTs on SHUTTER_* layers, ${model.slotCountPerSide} 28x18 slots/side).`,
+        true
+      );
+    }
+
+    function handleStandardPanelDxf() {
+      const p = getPayload();
+      if (validatePayload(p).length > 0) return;
+      const spec = getStandardPanelSpec(p);
+      const { dxf, model } = StandardPanelBlocks.generateStandardPanelDxf(spec, dxfTemplate);
+      lastDxfContent = dxf;
+      lastDxfFilename = "Standard_Shuttering_Panel.dxf";
+      downloadFile(dxf, lastDxfFilename);
+      setStatus(
+        "success",
+        "Standard Shuttering Panel DXF (R2010)",
+        `Downloaded Standard_Shuttering_Panel.dxf: ${fmt(model.LP)}×${fmt(model.H)}mm, ${model.blocks.size} BLOCKs, ${model.inserts.length} INSERTs on SHUTTER_* layers.`,
         true
       );
     }
@@ -1580,18 +1655,23 @@ function initRefDrawingUI() {
     if (h === "#pier-cap") return { key: "pier-cap", aside: document.getElementById("pcForm") };
     if (h === "#crash-barrier") return { key: "crash-barrier", aside: document.getElementById("cbForm") };
     if (h === "#jersey-barrier") return { key: "jersey-barrier", aside: document.getElementById("jbForm") };
-    return { key: activeView === "side-shutter" ? "side-shutter" : "i-girder", aside: document.getElementById("girderForm") };
+    return {
+      key: activeView === "standard-panel" ? "standard-panel" : activeView === "side-shutter" ? "side-shutter" : "i-girder",
+      aside: document.getElementById("girderForm")
+    };
   }
 
   function readValues(key, aside) {
     const vals = {};
     if (!aside) return vals;
-    if (key === "i-girder" || key === "side-shutter") {
+    if (key === "i-girder" || key === "side-shutter" || key === "standard-panel") {
       ["BT","BB","WT","TT","TH","VW","BH","TB","L","EW","CW","EL","TL","RC","TXT","OFF","S"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) vals[id] = parseFloat(el.value);
       });
       vals["ρ"] = parseFloat(document.getElementById("concreteDensity")?.value);
+      vals.LP = parseFloat(document.getElementById("shPanelLen")?.value);
+      vals.P = parseFloat(document.getElementById("shRibPitch")?.value);
       vals.t = parseFloat(document.getElementById("shSheet")?.value);
       vals.d = parseFloat(document.getElementById("shStiffDepth")?.value);
     } else {
